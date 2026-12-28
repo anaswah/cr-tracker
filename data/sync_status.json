@@ -1,9 +1,24 @@
 {
-  "status": "failed",
+  "status": "success",
+  "engine": "curl_cffi",
   "triggeredBy": "workflow_dispatch",
-  "forceFullRefresh": true,
-  "updatedAt": "2026-12-28T05:56:09.058215Z",
-  "durationSec": 0.1,
-  "counts": null,
-  "error": "card/list returned HTTP 403"
+  "forceFullRefresh": false,
+  "updatedAt": "2026-12-28T06:09:13.406024Z",
+  "durationSec": 54.4,
+  "counts": {
+    "baseCards": 124,
+    "evos": 46,
+    "heroes": 18,
+    "properties": 45,
+    "flags": 9,
+    "directDamage": 17
+  },
+  "elixirResolved": 123,
+  "elixirMissingCount": 0,
+  "elixirMissingSample": [],
+  "diff": {
+    "isInitial": true
+  },
+  "error": null,
+  "diagnostics": null
 }

@@ -1,0 +1,4826 @@
+{
+  "meta": {
+    "schemaVersion": 2,
+    "scrapedAt": "2026-12-28T06:09:13.406024Z",
+    "sources": {
+      "cardList": "https://www.deckshop.pro/card/list",
+      "propertyIndex": "https://www.deckshop.pro/card/property/melee-medium",
+      "flagIndex": "https://www.deckshop.pro/card/flag/level-independent"
+    },
+    "counts": {
+      "baseCards": 124,
+      "evos": 46,
+      "heroes": 18,
+      "properties": 45,
+      "flags": 9,
+      "directDamage": 17
+    },
+    "elixirOrder": [
+      "skeletons",
+      "electro-spirit",
+      "fire-spirit",
+      "ice-spirit",
+      "heal-spirit",
+      "goblins",
+      "spear-goblins",
+      "bomber",
+      "bats",
+      "zap",
+      "giant-snowball",
+      "berserker",
+      "ice-golem",
+      "suspicious-bush",
+      "barbarian-barrel",
+      "wall-breakers",
+      "goblin-curse",
+      "rage",
+      "the-log",
+      "archers",
+      "arrows",
+      "knight",
+      "minions",
+      "cannon",
+      "goblin-gang",
+      "skeleton-barrel",
+      "firecracker",
+      "royal-delivery",
+      "tombstone",
+      "mega-minion",
+      "dart-goblin",
+      "earthquake",
+      "elixir-golem",
+      "goblin-barrel",
+      "guards",
+      "skeleton-army",
+      "vines",
+      "clone",
+      "tornado",
+      "miner",
+      "princess",
+      "ice-wizard",
+      "royal-ghost",
+      "bandit",
+      "fisherman",
+      "little-prince",
+      "skeleton-dragons",
+      "mortar",
+      "tesla",
+      "fireball",
+      "mini-pekka",
+      "musketeer",
+      "goblin-cage",
+      "goblin-hut",
+      "valkyrie",
+      "battle-ram",
+      "bomb-tower",
+      "flying-machine",
+      "hog-rider",
+      "minion-giant",
+      "battle-healer",
+      "furnace",
+      "zappies",
+      "goblin-demolisher",
+      "baby-dragon",
+      "dark-prince",
+      "freeze",
+      "poison",
+      "rune-giant",
+      "hunter",
+      "goblin-drill",
+      "electro-wizard",
+      "inferno-dragon",
+      "phoenix",
+      "magic-archer",
+      "lumberjack",
+      "night-witch",
+      "mother-witch",
+      "golden-knight",
+      "skeleton-king",
+      "mighty-miner",
+      "barbarians",
+      "minion-horde",
+      "rascals",
+      "giant",
+      "inferno-tower",
+      "wizard",
+      "royal-hogs",
+      "witch",
+      "balloon",
+      "prince",
+      "electro-dragon",
+      "bowler",
+      "executioner",
+      "cannon-cart",
+      "void",
+      "ram-rider",
+      "graveyard",
+      "ronin",
+      "goblin-machine",
+      "archer-queen",
+      "goblinstein",
+      "monk",
+      "royal-giant",
+      "elite-barbarians",
+      "rocket",
+      "barbarian-hut",
+      "elixir-collector",
+      "giant-skeleton",
+      "lightning",
+      "goblin-giant",
+      "x-bow",
+      "sparky",
+      "spirit-empress",
+      "boss-bandit",
+      "royal-recruits",
+      "pekka",
+      "electro-giant",
+      "mega-knight",
+      "lava-hound",
+      "barbarian-king",
+      "golem",
+      "three-musketeers"
+    ],
+    "propertyLabels": {
+      "air-attacking-splasher": {
+        "label": "Air-attacking splash",
+        "count": 27
+      },
+      "air-troop": {
+        "label": "Air troop",
+        "count": 15
+      },
+      "anti-air-spell": {
+        "label": "Anti-air spell",
+        "count": 14
+      },
+      "anti-air-troop": {
+        "label": "Anti-air troop",
+        "count": 41
+      },
+      "arrows-bait": {
+        "label": "Arrows Bait",
+        "count": 40
+      },
+      "barbarian-barrel-bait": {
+        "label": "Barbarian Barrel Bait",
+        "count": 63
+      },
+      "big-tank": {
+        "label": "Big tank",
+        "count": 13
+      },
+      "building": {
+        "label": "Building",
+        "count": 12
+      },
+      "building-chaser": {
+        "label": "Building chaser",
+        "count": 19
+      },
+      "can-activate-king": {
+        "label": "Can activate king",
+        "count": 29
+      },
+      "charges": {
+        "label": "Charge attack",
+        "count": 7
+      },
+      "cycle-card": {
+        "label": "Low-elixir cycle card",
+        "count": 16
+      },
+      "defensive-building": {
+        "label": "Defensive building",
+        "count": 11
+      },
+      "defensive-tower": {
+        "label": "Defensive tower",
+        "count": 4
+      },
+      "earthquake-bait": {
+        "label": "Earthquake Bait",
+        "count": 31
+      },
+      "fireball-bait": {
+        "label": "Fireball Bait",
+        "count": 70
+      },
+      "ground-attacking-splash": {
+        "label": "Ground-attacking splash",
+        "count": 40
+      },
+      "ground-troop": {
+        "label": "Ground troop",
+        "count": 81
+      },
+      "has-knockback": {
+        "label": "Knockback effect",
+        "count": 14
+      },
+      "heals": {
+        "label": "Heals",
+        "count": 2
+      },
+      "high-damage-anti-air": {
+        "label": "Air tank killer",
+        "count": 18
+      },
+      "high-damage-anti-ground": {
+        "label": "Ground tank killer",
+        "count": 37
+      },
+      "high-damage-spell": {
+        "label": "High-damage spell",
+        "count": 3
+      },
+      "lightning-bait": {
+        "label": "Lightning Bait",
+        "count": 57
+      },
+      "log-bait": {
+        "label": "Log Bait",
+        "count": 59
+      },
+      "low-damage-spell": {
+        "label": "Low-damage spell",
+        "count": 11
+      },
+      "medium-damage-spell": {
+        "label": "Medium-damage spell",
+        "count": 4
+      },
+      "melee-long": {
+        "label": "Melee: Long",
+        "count": 11
+      },
+      "melee-medium": {
+        "label": "Melee: Medium",
+        "count": 21
+      },
+      "melee-short": {
+        "label": "Melee: Short",
+        "count": 17
+      },
+      "mini-tank": {
+        "label": "Mini tank",
+        "count": 32
+      },
+      "poison-bait": {
+        "label": "Poison Bait",
+        "count": 60
+      },
+      "ranged-troop": {
+        "label": "Ranged attacker troop",
+        "count": 40
+      },
+      "resets": {
+        "label": "Has reset attack",
+        "count": 13
+      },
+      "resets-charge": {
+        "label": "Resets charge attack",
+        "count": 10
+      },
+      "rocket-bait": {
+        "label": "Rocket Bait",
+        "count": 40
+      },
+      "royal-delivery-bait": {
+        "label": "Royal Delivery Bait",
+        "count": 80
+      },
+      "siege-tower": {
+        "label": "Siege tower",
+        "count": 2
+      },
+      "snowball-bait": {
+        "label": "Snowball Bait",
+        "count": 54
+      },
+      "spawner-building": {
+        "label": "Spawner building",
+        "count": 5
+      },
+      "spawner-troop": {
+        "label": "Spawner troop",
+        "count": 7
+      },
+      "spell": {
+        "label": "Spell",
+        "count": 21
+      },
+      "swarm-troop": {
+        "label": "Swarm troop",
+        "count": 12
+      },
+      "tornado-bait": {
+        "label": "Tornado Bait",
+        "count": 44
+      },
+      "zap-bait": {
+        "label": "Zap Bait",
+        "count": 54
+      }
+    },
+    "flagLabels": {
+      "elixir-investment": {
+        "label": "Investment of elixir",
+        "count": 79
+      },
+      "level-independent": {
+        "label": "Level-independent",
+        "count": 60
+      },
+      "pump-response": {
+        "label": "Pump response",
+        "count": 12
+      },
+      "punishment": {
+        "label": "Punishment for spending elixir",
+        "count": 41
+      },
+      "strong-when-overleveled": {
+        "label": "Strong when overleveled",
+        "count": 7
+      },
+      "threat-attack": {
+        "label": "Threat on attack",
+        "count": 76
+      },
+      "threat-defense": {
+        "label": "Threat on defense",
+        "count": 67
+      },
+      "weak-when-underleveled": {
+        "label": "Weak when underleveled",
+        "count": 24
+      },
+      "win-condition": {
+        "label": "Win condition",
+        "count": 22
+      }
+    }
+  },
+  "cards": {
+    "archer-queen": {
+      "name": "Archer Queen",
+      "rarity": "Champion",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/ArcherQueen.png",
+      "href": "/card/detail/archer-queen",
+      "properties": [
+        "anti-air-troop",
+        "ground-troop",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "ranged-troop",
+        "rocket-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-archer-queen",
+          "name": "Evo Archer Queen",
+          "img": "/img/c_ed_evo/ArcherQueen.png",
+          "href": "/card/detail/evo-archer-queen",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "archers": {
+      "name": "Archers",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Archers.png",
+      "href": "/card/detail/archers",
+      "properties": [
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-archers",
+          "name": "Evo Archers",
+          "img": "/img/c_ed_evo/Archers.png",
+          "href": "/card/detail/evo-archers",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "arrows": {
+      "name": "Arrows",
+      "rarity": "Common",
+      "cardType": "spell",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Arrows.png",
+      "href": "/card/detail/arrows",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-spell",
+        "ground-attacking-splash",
+        "low-damage-spell",
+        "spell"
+      ],
+      "flags": [
+        "level-independent"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "baby-dragon": {
+      "name": "Baby Dragon",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/BabyD.png",
+      "href": "/card/detail/baby-dragon",
+      "properties": [
+        "air-attacking-splasher",
+        "air-troop",
+        "anti-air-troop",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "lightning-bait",
+        "mini-tank",
+        "ranged-troop",
+        "royal-delivery-bait",
+        "snowball-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-baby-dragon",
+          "name": "Evo Baby Dragon",
+          "img": "/img/c_ed_evo/BabyD.png",
+          "href": "/card/detail/evo-baby-dragon",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "balloon": {
+      "name": "Balloon",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Balloon.png",
+      "href": "/card/detail/balloon",
+      "properties": [
+        "air-troop",
+        "building-chaser",
+        "can-activate-king",
+        "fireball-bait",
+        "lightning-bait",
+        "poison-bait",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": {
+          "slug": "hero-balloon",
+          "name": "Hero Balloon",
+          "img": "/img/c_ed_hero/Balloon.png",
+          "href": "/card/detail/hero-balloon",
+          "addedProperties": [
+            "spawner-troop"
+          ],
+          "addedFlags": []
+        }
+      }
+    },
+    "bandit": {
+      "name": "Bandit",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/Bandit.png",
+      "href": "/card/detail/bandit",
+      "properties": [
+        "barbarian-barrel-bait",
+        "can-activate-king",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "melee-short",
+        "mini-tank",
+        "royal-delivery-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "threat-attack"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "barbarian-barrel": {
+      "name": "Barbarian Barrel",
+      "rarity": "Epic",
+      "cardType": "spell",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": "short",
+      "img": "/img/c_ed/BarbBarrel.png",
+      "href": "/card/detail/barbarian-barrel",
+      "properties": [
+        "cycle-card",
+        "ground-attacking-splash",
+        "ground-troop",
+        "low-damage-spell",
+        "melee-short",
+        "spell"
+      ],
+      "flags": [],
+      "variants": {
+        "evo": null,
+        "hero": {
+          "slug": "hero-barbarian-barrel",
+          "name": "Hero Barbarian Barrel",
+          "img": "/img/c_ed_hero/BarbBarrel.png",
+          "href": "/card/detail/hero-barbarian-barrel",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "barbarian-hut": {
+      "name": "Barbarian Hut",
+      "rarity": "Rare",
+      "cardType": "building",
+      "elixir": 6,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/BarbHut.png",
+      "href": "/card/detail/barbarian-hut",
+      "properties": [
+        "barbarian-barrel-bait",
+        "building",
+        "defensive-building",
+        "earthquake-bait",
+        "fireball-bait",
+        "lightning-bait",
+        "log-bait",
+        "poison-bait",
+        "rocket-bait",
+        "spawner-building"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "barbarian-king": {
+      "name": "Barbarian King",
+      "rarity": "Champion",
+      "cardType": "troop",
+      "elixir": 7,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/BarbarianKing.png",
+      "href": "/card/detail/barbarian-king",
+      "properties": [
+        "big-tank",
+        "ground-troop",
+        "melee-medium",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "barbarians": {
+      "name": "Barbarians",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/Barbs.png",
+      "href": "/card/detail/barbarians",
+      "properties": [
+        "barbarian-barrel-bait",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "log-bait",
+        "melee-short",
+        "poison-bait",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "swarm-troop"
+      ],
+      "flags": [
+        "threat-attack",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-barbarians",
+          "name": "Evo Barbarians",
+          "img": "/img/c_ed_evo/Barbs.png",
+          "href": "/card/detail/evo-barbarians",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "bats": {
+      "name": "Bats",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/Bats.png",
+      "href": "/card/detail/bats",
+      "properties": [
+        "air-troop",
+        "anti-air-troop",
+        "arrows-bait",
+        "cycle-card",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "melee-medium",
+        "poison-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "swarm-troop",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-bats",
+          "name": "Evo Bats",
+          "img": "/img/c_ed_evo/Bats.png",
+          "href": "/card/detail/evo-bats",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "battle-healer": {
+      "name": "Battle Healer",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "long",
+      "img": "/img/c_ed/BattleHealer.png",
+      "href": "/card/detail/battle-healer",
+      "properties": [
+        "fireball-bait",
+        "ground-troop",
+        "heals",
+        "lightning-bait",
+        "melee-long",
+        "mini-tank",
+        "poison-bait",
+        "rocket-bait",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "level-independent",
+        "threat-attack"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "battle-ram": {
+      "name": "Battle Ram",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Ram.png",
+      "href": "/card/detail/battle-ram",
+      "properties": [
+        "barbarian-barrel-bait",
+        "building-chaser",
+        "charges",
+        "fireball-bait",
+        "ground-troop",
+        "lightning-bait",
+        "log-bait",
+        "mini-tank",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-battle-ram",
+          "name": "Evo Battle Ram",
+          "img": "/img/c_ed_evo/Ram.png",
+          "href": "/card/detail/evo-battle-ram",
+          "addedProperties": [
+            "has-knockback"
+          ],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "berserker": {
+      "name": "Berserker",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/Berserker.png",
+      "href": "/card/detail/berserker",
+      "properties": [
+        "cycle-card",
+        "fireball-bait",
+        "ground-troop",
+        "lightning-bait",
+        "log-bait",
+        "melee-short",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": {
+          "slug": "hero-berserker",
+          "name": "Hero Berserker",
+          "img": "/img/c_ed_hero/Berserker.png",
+          "href": "/card/detail/hero-berserker",
+          "addedProperties": [],
+          "addedFlags": [
+            "level-independent"
+          ]
+        }
+      }
+    },
+    "bomb-tower": {
+      "name": "Bomb Tower",
+      "rarity": "Rare",
+      "cardType": "building",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/BombTower.png",
+      "href": "/card/detail/bomb-tower",
+      "properties": [
+        "barbarian-barrel-bait",
+        "building",
+        "defensive-building",
+        "defensive-tower",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "lightning-bait",
+        "poison-bait",
+        "rocket-bait"
+      ],
+      "flags": [
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "bomber": {
+      "name": "Bomber",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Bomber.png",
+      "href": "/card/detail/bomber",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "cycle-card",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "ground-troop",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-bomber",
+          "name": "Evo Bomber",
+          "img": "/img/c_ed_evo/Bomber.png",
+          "href": "/card/detail/evo-bomber",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "boss-bandit": {
+      "name": "Boss Bandit",
+      "rarity": "Champion",
+      "cardType": "troop",
+      "elixir": 6,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/BossBandit.png",
+      "href": "/card/detail/boss-bandit",
+      "properties": [
+        "can-activate-king",
+        "fireball-bait",
+        "ground-troop",
+        "lightning-bait",
+        "melee-short",
+        "mini-tank",
+        "rocket-bait",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "bowler": {
+      "name": "Bowler",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Bowler.png",
+      "href": "/card/detail/bowler",
+      "properties": [
+        "fireball-bait",
+        "ground-attacking-splash",
+        "ground-troop",
+        "has-knockback",
+        "lightning-bait",
+        "mini-tank",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": {
+          "slug": "hero-bowler",
+          "name": "Hero Bowler",
+          "img": "/img/c_ed_hero/Bowler.png",
+          "href": "/card/detail/hero-bowler",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "cannon": {
+      "name": "Cannon",
+      "rarity": "Common",
+      "cardType": "building",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Cannon.png",
+      "href": "/card/detail/cannon",
+      "properties": [
+        "barbarian-barrel-bait",
+        "building",
+        "defensive-building",
+        "defensive-tower",
+        "earthquake-bait",
+        "fireball-bait",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "snowball-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-cannon",
+          "name": "Evo Cannon",
+          "img": "/img/c_ed_evo/Cannon.png",
+          "href": "/card/detail/evo-cannon",
+          "addedProperties": [
+            "has-knockback"
+          ],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "cannon-cart": {
+      "name": "Cannon Cart",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/CannonCart.png",
+      "href": "/card/detail/cannon-cart",
+      "properties": [
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "mini-tank",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "clone": {
+      "name": "Clone",
+      "rarity": "Epic",
+      "cardType": "spell",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Clone.png",
+      "href": "/card/detail/clone",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "earthquake-bait",
+        "fireball-bait",
+        "log-bait",
+        "poison-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "spell",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "level-independent",
+        "threat-attack"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "dark-prince": {
+      "name": "Dark Prince",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/DarkPrince.png",
+      "href": "/card/detail/dark-prince",
+      "properties": [
+        "barbarian-barrel-bait",
+        "can-activate-king",
+        "charges",
+        "ground-attacking-splash",
+        "ground-troop",
+        "lightning-bait",
+        "log-bait",
+        "melee-medium",
+        "mini-tank",
+        "royal-delivery-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": {
+          "slug": "hero-dark-prince",
+          "name": "Hero Dark Prince",
+          "img": "/img/c_ed_hero/DarkPrince.png",
+          "href": "/card/detail/hero-dark-prince",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "dart-goblin": {
+      "name": "Dart Goblin",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/DartGob.png",
+      "href": "/card/detail/dart-goblin",
+      "properties": [
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-air",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "threat-attack",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-dart-goblin",
+          "name": "Evo Dart Goblin",
+          "img": "/img/c_ed_evo/DartGob.png",
+          "href": "/card/detail/evo-dart-goblin",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "earthquake": {
+      "name": "Earthquake",
+      "rarity": "Rare",
+      "cardType": "spell",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Earthquake.png",
+      "href": "/card/detail/earthquake",
+      "properties": [
+        "ground-attacking-splash",
+        "low-damage-spell",
+        "medium-damage-spell",
+        "spell"
+      ],
+      "flags": [
+        "pump-response"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "electro-dragon": {
+      "name": "Electro Dragon",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/eDragon.png",
+      "href": "/card/detail/electro-dragon",
+      "properties": [
+        "air-attacking-splasher",
+        "air-troop",
+        "anti-air-troop",
+        "can-activate-king",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "lightning-bait",
+        "poison-bait",
+        "ranged-troop",
+        "resets",
+        "resets-charge",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-electro-dragon",
+          "name": "Evo Electro Dragon",
+          "img": "/img/c_ed_evo/eDragon.png",
+          "href": "/card/detail/evo-electro-dragon",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "electro-giant": {
+      "name": "Electro Giant",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 7,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/ElectroGiant.png",
+      "href": "/card/detail/electro-giant",
+      "properties": [
+        "air-attacking-splasher",
+        "big-tank",
+        "building-chaser",
+        "ground-attacking-splash",
+        "ground-troop",
+        "melee-medium",
+        "resets"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack",
+        "threat-defense",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-electro-giant",
+          "name": "Evo Electro Giant",
+          "img": "/img/c_ed_evo/ElectroGiant.png",
+          "href": "/card/detail/evo-electro-giant",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "electro-spirit": {
+      "name": "Electro Spirit",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 1,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/ElectroSpirit.png",
+      "href": "/card/detail/electro-spirit",
+      "properties": [
+        "air-attacking-splasher",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "can-activate-king",
+        "cycle-card",
+        "ground-attacking-splash",
+        "ground-troop",
+        "log-bait",
+        "resets",
+        "resets-charge",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "level-independent",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "electro-wizard": {
+      "name": "Electro Wizard",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/eWiz.png",
+      "href": "/card/detail/electro-wizard",
+      "properties": [
+        "anti-air-troop",
+        "barbarian-barrel-bait",
+        "can-activate-king",
+        "fireball-bait",
+        "ground-troop",
+        "lightning-bait",
+        "poison-bait",
+        "ranged-troop",
+        "resets",
+        "resets-charge",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": {
+          "slug": "hero-electro-wizard",
+          "name": "Hero Electro Wizard",
+          "img": "/img/c_ed_hero/eWiz.png",
+          "href": "/card/detail/hero-electro-wizard",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "elite-barbarians": {
+      "name": "Elite Barbarians",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 6,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/eBarbs.png",
+      "href": "/card/detail/elite-barbarians",
+      "properties": [
+        "barbarian-barrel-bait",
+        "can-activate-king",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "melee-medium",
+        "mini-tank",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "tornado-bait"
+      ],
+      "flags": [
+        "punishment",
+        "strong-when-overleveled",
+        "threat-attack"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-elite-barbarians",
+          "name": "Evo Elite Barbarians",
+          "img": "/img/c_ed_evo/eBarbs.png",
+          "href": "/card/detail/evo-elite-barbarians",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "elixir-collector": {
+      "name": "Elixir Collector",
+      "rarity": "Rare",
+      "cardType": "building",
+      "elixir": 6,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Pump.png",
+      "href": "/card/detail/elixir-collector",
+      "properties": [
+        "building",
+        "earthquake-bait",
+        "fireball-bait",
+        "lightning-bait",
+        "poison-bait",
+        "rocket-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "pump-response"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "elixir-golem": {
+      "name": "Elixir Golem",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/ElixirGolem.png",
+      "href": "/card/detail/elixir-golem",
+      "properties": [
+        "barbarian-barrel-bait",
+        "big-tank",
+        "building-chaser",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-troop",
+        "log-bait",
+        "melee-short",
+        "poison-bait",
+        "royal-delivery-bait",
+        "swarm-troop",
+        "tornado-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "executioner": {
+      "name": "Executioner",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Exe.png",
+      "href": "/card/detail/executioner",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-troop",
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "ground-troop",
+        "lightning-bait",
+        "mini-tank",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-executioner",
+          "name": "Evo Executioner",
+          "img": "/img/c_ed_evo/Exe.png",
+          "href": "/card/detail/evo-executioner",
+          "addedProperties": [
+            "has-knockback"
+          ],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "fire-spirit": {
+      "name": "Fire Spirit",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 1,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/FireSpirit.png",
+      "href": "/card/detail/fire-spirit",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "cycle-card",
+        "ground-attacking-splash",
+        "ground-troop",
+        "log-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "level-independent",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "fireball": {
+      "name": "Fireball",
+      "rarity": "Rare",
+      "cardType": "spell",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Fireball.png",
+      "href": "/card/detail/fireball",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-spell",
+        "ground-attacking-splash",
+        "has-knockback",
+        "medium-damage-spell",
+        "spell"
+      ],
+      "flags": [
+        "pump-response",
+        "strong-when-overleveled",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "firecracker": {
+      "name": "Firecracker",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Firecracker.png",
+      "href": "/card/detail/firecracker",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "can-activate-king",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "ground-troop",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "royal-delivery-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-firecracker",
+          "name": "Evo Firecracker",
+          "img": "/img/c_ed_evo/Firecracker.png",
+          "href": "/card/detail/evo-firecracker",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "fisherman": {
+      "name": "Fisherman",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/Fisherman.png",
+      "href": "/card/detail/fisherman",
+      "properties": [
+        "fireball-bait",
+        "ground-troop",
+        "lightning-bait",
+        "log-bait",
+        "melee-medium",
+        "mini-tank",
+        "poison-bait",
+        "ranged-troop",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "flying-machine": {
+      "name": "Flying Machine",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/FlyingMachine.png",
+      "href": "/card/detail/flying-machine",
+      "properties": [
+        "air-troop",
+        "anti-air-troop",
+        "arrows-bait",
+        "fireball-bait",
+        "poison-bait",
+        "ranged-troop",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "freeze": {
+      "name": "Freeze",
+      "rarity": "Epic",
+      "cardType": "spell",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Freeze.png",
+      "href": "/card/detail/freeze",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-spell",
+        "ground-attacking-splash",
+        "low-damage-spell",
+        "resets",
+        "resets-charge",
+        "spell"
+      ],
+      "flags": [
+        "level-independent"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "furnace": {
+      "name": "Furnace",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Furnace.png",
+      "href": "/card/detail/furnace",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "ground-troop",
+        "lightning-bait",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "snowball-bait",
+        "spawner-troop",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-furnace",
+          "name": "Evo Furnace",
+          "img": "/img/c_ed_evo/Furnace.png",
+          "href": "/card/detail/evo-furnace",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "giant": {
+      "name": "Giant",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Giant.png",
+      "href": "/card/detail/giant",
+      "properties": [
+        "big-tank",
+        "building-chaser",
+        "ground-troop",
+        "tornado-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-giant",
+          "name": "Evo Giant",
+          "img": "/img/c_ed_evo/Giant.png",
+          "href": "/card/detail/evo-giant",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": {
+          "slug": "hero-giant",
+          "name": "Hero Giant",
+          "img": "/img/c_ed_hero/Giant.png",
+          "href": "/card/detail/hero-giant",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "giant-skeleton": {
+      "name": "Giant Skeleton",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 6,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/GiantSkelly.png",
+      "href": "/card/detail/giant-skeleton",
+      "properties": [
+        "barbarian-barrel-bait",
+        "big-tank",
+        "can-activate-king",
+        "ground-troop",
+        "log-bait",
+        "melee-short",
+        "royal-delivery-bait",
+        "tornado-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "giant-snowball": {
+      "name": "Giant Snowball",
+      "rarity": "Common",
+      "cardType": "spell",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Snowball.png",
+      "href": "/card/detail/giant-snowball",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-spell",
+        "cycle-card",
+        "ground-attacking-splash",
+        "has-knockback",
+        "low-damage-spell",
+        "spell"
+      ],
+      "flags": [],
+      "variants": {
+        "evo": {
+          "slug": "evo-giant-snowball",
+          "name": "Evo Giant Snowball",
+          "img": "/img/c_ed_evo/Snowball.png",
+          "href": "/card/detail/evo-giant-snowball",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "goblin-barrel": {
+      "name": "Goblin Barrel",
+      "rarity": "Epic",
+      "cardType": "spell",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/Barrel.png",
+      "href": "/card/detail/goblin-barrel",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "can-activate-king",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-troop",
+        "log-bait",
+        "melee-short",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "spell",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "pump-response",
+        "punishment",
+        "strong-when-overleveled",
+        "threat-attack",
+        "weak-when-underleveled",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-goblin-barrel",
+          "name": "Evo Goblin Barrel",
+          "img": "/img/c_ed_evo/Barrel.png",
+          "href": "/card/detail/evo-goblin-barrel",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "goblin-cage": {
+      "name": "Goblin Cage",
+      "rarity": "Rare",
+      "cardType": "building",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/GoblinCage.png",
+      "href": "/card/detail/goblin-cage",
+      "properties": [
+        "barbarian-barrel-bait",
+        "building",
+        "defensive-building",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "melee-short",
+        "mini-tank",
+        "poison-bait",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-goblin-cage",
+          "name": "Evo Goblin Cage",
+          "img": "/img/c_ed_evo/GoblinCage.png",
+          "href": "/card/detail/evo-goblin-cage",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "goblin-curse": {
+      "name": "Goblin Curse",
+      "rarity": "Epic",
+      "cardType": "spell",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/GoblinCurse.png",
+      "href": "/card/detail/goblin-curse",
+      "properties": [
+        "anti-air-spell",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "log-bait",
+        "low-damage-spell",
+        "poison-bait",
+        "snowball-bait",
+        "spell",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "level-independent",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "goblin-demolisher": {
+      "name": "Goblin Demolisher",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/GoblinDemolisher.png",
+      "href": "/card/detail/goblin-demolisher",
+      "properties": [
+        "charges",
+        "ground-attacking-splash",
+        "ground-troop",
+        "log-bait",
+        "mini-tank",
+        "ranged-troop",
+        "royal-delivery-bait",
+        "tornado-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "goblin-drill": {
+      "name": "Goblin Drill",
+      "rarity": "Epic",
+      "cardType": "building",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/GoblinDrill.png",
+      "href": "/card/detail/goblin-drill",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "building",
+        "can-activate-king",
+        "defensive-building",
+        "earthquake-bait",
+        "fireball-bait",
+        "high-damage-anti-ground",
+        "log-bait",
+        "poison-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "spawner-building",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "level-independent",
+        "pump-response",
+        "punishment",
+        "threat-attack",
+        "threat-defense",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-goblin-drill",
+          "name": "Evo Goblin Drill",
+          "img": "/img/c_ed_evo/GoblinDrill.png",
+          "href": "/card/detail/evo-goblin-drill",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "goblin-gang": {
+      "name": "Goblin Gang",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/GobGang.png",
+      "href": "/card/detail/goblin-gang",
+      "properties": [
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "log-bait",
+        "melee-short",
+        "poison-bait",
+        "ranged-troop",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "swarm-troop",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "punishment",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "goblin-giant": {
+      "name": "Goblin Giant",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 6,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/GobGiant.png",
+      "href": "/card/detail/goblin-giant",
+      "properties": [
+        "anti-air-troop",
+        "big-tank",
+        "building-chaser",
+        "ground-troop",
+        "melee-medium",
+        "ranged-troop",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-goblin-giant",
+          "name": "Evo Goblin Giant",
+          "img": "/img/c_ed_evo/GobGiant.png",
+          "href": "/card/detail/evo-goblin-giant",
+          "addedProperties": [
+            "spawner-troop"
+          ],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "goblin-hut": {
+      "name": "Goblin Hut",
+      "rarity": "Rare",
+      "cardType": "building",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/GobHut.png",
+      "href": "/card/detail/goblin-hut",
+      "properties": [
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "building",
+        "defensive-building",
+        "earthquake-bait",
+        "fireball-bait",
+        "lightning-bait",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "spawner-building",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "goblin-machine": {
+      "name": "Goblin Machine",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/GoblinMachine.png",
+      "href": "/card/detail/goblin-machine",
+      "properties": [
+        "air-attacking-splasher",
+        "can-activate-king",
+        "ground-attacking-splash",
+        "ground-troop",
+        "melee-medium",
+        "mini-tank"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "goblins": {
+      "name": "Goblins",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/Gobs.png",
+      "href": "/card/detail/goblins",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "cycle-card",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "log-bait",
+        "melee-short",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "swarm-troop",
+        "zap-bait"
+      ],
+      "flags": [
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": {
+          "slug": "hero-goblins",
+          "name": "Hero Goblins",
+          "img": "/img/c_ed_hero/Gobs.png",
+          "href": "/card/detail/hero-goblins",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "goblinstein": {
+      "name": "Goblinstein",
+      "rarity": "Champion",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/Goblinstein.png",
+      "href": "/card/detail/goblinstein",
+      "properties": [
+        "anti-air-troop",
+        "big-tank",
+        "building-chaser",
+        "ground-troop",
+        "lightning-bait",
+        "melee-medium",
+        "ranged-troop",
+        "resets"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "golden-knight": {
+      "name": "Golden Knight",
+      "rarity": "Champion",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/GoldenKnight.png",
+      "href": "/card/detail/golden-knight",
+      "properties": [
+        "can-activate-king",
+        "charges",
+        "ground-troop",
+        "melee-medium",
+        "mini-tank"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "golem": {
+      "name": "Golem",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 8,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Golem.png",
+      "href": "/card/detail/golem",
+      "properties": [
+        "big-tank",
+        "building-chaser",
+        "can-activate-king",
+        "ground-troop"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "graveyard": {
+      "name": "Graveyard",
+      "rarity": "Legendary",
+      "cardType": "spell",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/Graveyard.png",
+      "href": "/card/detail/graveyard",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "can-activate-king",
+        "earthquake-bait",
+        "log-bait",
+        "melee-short",
+        "poison-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "spell",
+        "swarm-troop",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "pump-response",
+        "punishment",
+        "strong-when-overleveled",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "guards": {
+      "name": "Guards",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "long",
+      "img": "/img/c_ed/Guards.png",
+      "href": "/card/detail/guards",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "earthquake-bait",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "log-bait",
+        "melee-long",
+        "poison-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "level-independent"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "heal-spirit": {
+      "name": "Heal Spirit",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 1,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/HealSpirit.png",
+      "href": "/card/detail/heal-spirit",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "cycle-card",
+        "ground-troop",
+        "heals",
+        "log-bait",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "level-independent",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "hog-rider": {
+      "name": "Hog Rider",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Hog.png",
+      "href": "/card/detail/hog-rider",
+      "properties": [
+        "building-chaser",
+        "can-activate-king",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-troop",
+        "log-bait",
+        "mini-tank",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait"
+      ],
+      "flags": [
+        "punishment",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "hunter": {
+      "name": "Hunter",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Hunter.png",
+      "href": "/card/detail/hunter",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-troop",
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "ground-troop",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-hunter",
+          "name": "Evo Hunter",
+          "img": "/img/c_ed_evo/Hunter.png",
+          "href": "/card/detail/evo-hunter",
+          "addedProperties": [
+            "resets"
+          ],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "ice-golem": {
+      "name": "Ice Golem",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/IceGolem.png",
+      "href": "/card/detail/ice-golem",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-troop",
+        "building-chaser",
+        "cycle-card",
+        "ground-attacking-splash",
+        "ground-troop",
+        "lightning-bait",
+        "mini-tank"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": {
+          "slug": "hero-ice-golem",
+          "name": "Hero Ice Golem",
+          "img": "/img/c_ed_hero/IceGolem.png",
+          "href": "/card/detail/hero-ice-golem",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "ice-spirit": {
+      "name": "Ice Spirit",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 1,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/IceSpirit.png",
+      "href": "/card/detail/ice-spirit",
+      "properties": [
+        "air-attacking-splasher",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "cycle-card",
+        "ground-attacking-splash",
+        "ground-troop",
+        "log-bait",
+        "resets",
+        "resets-charge",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-ice-spirit",
+          "name": "Evo Ice Spirit",
+          "img": "/img/c_ed_evo/IceSpirit.png",
+          "href": "/card/detail/evo-ice-spirit",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "ice-wizard": {
+      "name": "Ice Wizard",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/IceWiz.png",
+      "href": "/card/detail/ice-wizard",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-troop",
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "ground-troop",
+        "lightning-bait",
+        "poison-bait",
+        "ranged-troop",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": {
+          "slug": "hero-ice-wizard",
+          "name": "Hero Ice Wizard",
+          "img": "/img/c_ed_hero/IceWiz.png",
+          "href": "/card/detail/hero-ice-wizard",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "inferno-dragon": {
+      "name": "Inferno Dragon",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/InfernoD.png",
+      "href": "/card/detail/inferno-dragon",
+      "properties": [
+        "air-troop",
+        "anti-air-troop",
+        "fireball-bait",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-inferno-dragon",
+          "name": "Evo Inferno Dragon",
+          "img": "/img/c_ed_evo/InfernoD.png",
+          "href": "/card/detail/evo-inferno-dragon",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "inferno-tower": {
+      "name": "Inferno Tower",
+      "rarity": "Rare",
+      "cardType": "building",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Inferno.png",
+      "href": "/card/detail/inferno-tower",
+      "properties": [
+        "anti-air-troop",
+        "barbarian-barrel-bait",
+        "building",
+        "defensive-building",
+        "defensive-tower",
+        "earthquake-bait",
+        "fireball-bait",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "poison-bait",
+        "rocket-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "level-independent",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "knight": {
+      "name": "Knight",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/Knight.png",
+      "href": "/card/detail/knight",
+      "properties": [
+        "barbarian-barrel-bait",
+        "ground-troop",
+        "lightning-bait",
+        "melee-medium",
+        "mini-tank",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-knight",
+          "name": "Evo Knight",
+          "img": "/img/c_ed_evo/Knight.png",
+          "href": "/card/detail/evo-knight",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": {
+          "slug": "hero-knight",
+          "name": "Hero Knight",
+          "img": "/img/c_ed_hero/Knight.png",
+          "href": "/card/detail/hero-knight",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "lava-hound": {
+      "name": "Lava Hound",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 7,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Lava.png",
+      "href": "/card/detail/lava-hound",
+      "properties": [
+        "air-troop",
+        "arrows-bait",
+        "big-tank",
+        "building-chaser",
+        "fireball-bait",
+        "poison-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "swarm-troop",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "weak-when-underleveled",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "lightning": {
+      "name": "Lightning",
+      "rarity": "Epic",
+      "cardType": "spell",
+      "elixir": 6,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Lightning.png",
+      "href": "/card/detail/lightning",
+      "properties": [
+        "anti-air-spell",
+        "high-damage-spell",
+        "resets",
+        "resets-charge",
+        "spell"
+      ],
+      "flags": [
+        "pump-response"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "little-prince": {
+      "name": "Little Prince",
+      "rarity": "Champion",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/LittlePrince.png",
+      "href": "/card/detail/little-prince",
+      "properties": [
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-troop",
+        "has-knockback",
+        "high-damage-anti-air",
+        "lightning-bait",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "lumberjack": {
+      "name": "Lumberjack",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/Lumber.png",
+      "href": "/card/detail/lumberjack",
+      "properties": [
+        "barbarian-barrel-bait",
+        "can-activate-king",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "melee-short",
+        "mini-tank",
+        "royal-delivery-bait",
+        "snowball-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-lumberjack",
+          "name": "Evo Lumberjack",
+          "img": "/img/c_ed_evo/Lumber.png",
+          "href": "/card/detail/evo-lumberjack",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "magic-archer": {
+      "name": "Magic Archer",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/MagicArcher.png",
+      "href": "/card/detail/magic-archer",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-troop",
+        "barbarian-barrel-bait",
+        "can-activate-king",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "ground-troop",
+        "lightning-bait",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": {
+          "slug": "hero-magic-archer",
+          "name": "Hero Magic Archer",
+          "img": "/img/c_ed_hero/MagicArcher.png",
+          "href": "/card/detail/hero-magic-archer",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "mega-knight": {
+      "name": "Mega Knight",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 7,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/MegaKnight.png",
+      "href": "/card/detail/mega-knight",
+      "properties": [
+        "big-tank",
+        "ground-attacking-splash",
+        "ground-troop",
+        "has-knockback",
+        "melee-medium"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-mega-knight",
+          "name": "Evo Mega Knight",
+          "img": "/img/c_ed_evo/MegaKnight.png",
+          "href": "/card/detail/evo-mega-knight",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "mega-minion": {
+      "name": "Mega Minion",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "long",
+      "img": "/img/c_ed/MM.png",
+      "href": "/card/detail/mega-minion",
+      "properties": [
+        "air-troop",
+        "anti-air-troop",
+        "fireball-bait",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "melee-long",
+        "poison-bait",
+        "royal-delivery-bait",
+        "snowball-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": {
+          "slug": "hero-mega-minion",
+          "name": "Hero Mega Minion",
+          "img": "/img/c_ed_hero/MM.png",
+          "href": "/card/detail/hero-mega-minion",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "mighty-miner": {
+      "name": "Mighty Miner",
+      "rarity": "Champion",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "long",
+      "img": "/img/c_ed/MightyMiner.png",
+      "href": "/card/detail/mighty-miner",
+      "properties": [
+        "can-activate-king",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "melee-long",
+        "mini-tank",
+        "rocket-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "miner": {
+      "name": "Miner",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/Miner.png",
+      "href": "/card/detail/miner",
+      "properties": [
+        "can-activate-king",
+        "ground-troop",
+        "melee-medium",
+        "mini-tank",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait"
+      ],
+      "flags": [
+        "level-independent",
+        "pump-response",
+        "punishment",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "mini-pekka": {
+      "name": "Mini P.E.K.K.A",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/MP.png",
+      "href": "/card/detail/mini-pekka",
+      "properties": [
+        "can-activate-king",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "melee-short",
+        "mini-tank",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "level-independent",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": {
+          "slug": "hero-mini-pekka",
+          "name": "Hero Mini P.E.K.K.A",
+          "img": "/img/c_ed_hero/MP.png",
+          "href": "/card/detail/hero-mini-pekka",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "minion-giant": {
+      "name": "Minion Giant",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/MinionGiant.png",
+      "href": "/card/detail/minion-giant",
+      "properties": [
+        "air-troop",
+        "building-chaser",
+        "fireball-bait",
+        "lightning-bait",
+        "mini-tank",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "minion-horde": {
+      "name": "Minion Horde",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "long",
+      "img": "/img/c_ed/Horde.png",
+      "href": "/card/detail/minion-horde",
+      "properties": [
+        "air-troop",
+        "anti-air-troop",
+        "arrows-bait",
+        "fireball-bait",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "melee-long",
+        "poison-bait",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "swarm-troop",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "threat-attack",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-minion-horde",
+          "name": "Evo Minion Horde",
+          "img": "/img/c_ed_evo/Horde.png",
+          "href": "/card/detail/evo-minion-horde",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "minions": {
+      "name": "Minions",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "long",
+      "img": "/img/c_ed/Minions.png",
+      "href": "/card/detail/minions",
+      "properties": [
+        "air-troop",
+        "anti-air-troop",
+        "arrows-bait",
+        "fireball-bait",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "melee-long",
+        "poison-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "mirror": {
+      "name": "Mirror",
+      "rarity": "Epic",
+      "cardType": "spell",
+      "elixir": null,
+      "isDynamicCost": true,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Mirror.png",
+      "href": "/card/detail/mirror",
+      "properties": [
+        "spell"
+      ],
+      "flags": [],
+      "variants": {
+        "evo": {
+          "slug": "evo-mirror",
+          "name": "Evo Mirror",
+          "img": "/img/c_ed_evo/Mirror.png",
+          "href": "/card/detail/evo-mirror",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "monk": {
+      "name": "Monk",
+      "rarity": "Champion",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/Monk.png",
+      "href": "/card/detail/monk",
+      "properties": [
+        "can-activate-king",
+        "ground-troop",
+        "has-knockback",
+        "lightning-bait",
+        "melee-medium",
+        "mini-tank"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "mortar": {
+      "name": "Mortar",
+      "rarity": "Common",
+      "cardType": "building",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Mortar.png",
+      "href": "/card/detail/mortar",
+      "properties": [
+        "barbarian-barrel-bait",
+        "building",
+        "defensive-building",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "lightning-bait",
+        "poison-bait",
+        "rocket-bait",
+        "siege-tower",
+        "zap-bait"
+      ],
+      "flags": [
+        "punishment",
+        "threat-attack",
+        "threat-defense",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-mortar",
+          "name": "Evo Mortar",
+          "img": "/img/c_ed_evo/Mortar.png",
+          "href": "/card/detail/evo-mortar",
+          "addedProperties": [
+            "spawner-building"
+          ],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "mother-witch": {
+      "name": "Mother Witch",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/MotherWitch.png",
+      "href": "/card/detail/mother-witch",
+      "properties": [
+        "anti-air-troop",
+        "fireball-bait",
+        "ground-troop",
+        "lightning-bait",
+        "poison-bait",
+        "ranged-troop",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "musketeer": {
+      "name": "Musketeer",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Musk.png",
+      "href": "/card/detail/musketeer",
+      "properties": [
+        "anti-air-troop",
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-musketeer",
+          "name": "Evo Musketeer",
+          "img": "/img/c_ed_evo/Musk.png",
+          "href": "/card/detail/evo-musketeer",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": {
+          "slug": "hero-musketeer",
+          "name": "Hero Musketeer",
+          "img": "/img/c_ed_hero/Musk.png",
+          "href": "/card/detail/hero-musketeer",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "night-witch": {
+      "name": "Night Witch",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "long",
+      "img": "/img/c_ed/NightWitch.png",
+      "href": "/card/detail/night-witch",
+      "properties": [
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "melee-long",
+        "poison-bait",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "spawner-troop",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "pekka": {
+      "name": "P.E.K.K.A",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 7,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/PEKKA.png",
+      "href": "/card/detail/pekka",
+      "properties": [
+        "big-tank",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "melee-medium",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-pekka",
+          "name": "Evo P.E.K.K.A",
+          "img": "/img/c_ed_evo/PEKKA.png",
+          "href": "/card/detail/evo-pekka",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "phoenix": {
+      "name": "Phoenix",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "long",
+      "img": "/img/c_ed/Phoenix.png",
+      "href": "/card/detail/phoenix",
+      "properties": [
+        "air-troop",
+        "anti-air-troop",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "melee-long",
+        "poison-bait",
+        "rocket-bait",
+        "tornado-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "poison": {
+      "name": "Poison",
+      "rarity": "Epic",
+      "cardType": "spell",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Poison.png",
+      "href": "/card/detail/poison",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-spell",
+        "ground-attacking-splash",
+        "medium-damage-spell",
+        "spell"
+      ],
+      "flags": [
+        "level-independent",
+        "pump-response"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "prince": {
+      "name": "Prince",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "long",
+      "img": "/img/c_ed/Prince.png",
+      "href": "/card/detail/prince",
+      "properties": [
+        "charges",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "melee-long",
+        "mini-tank",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "princess": {
+      "name": "Princess",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Princess.png",
+      "href": "/card/detail/princess",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "ground-troop",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "strong-when-overleveled",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-princess",
+          "name": "Evo Princess",
+          "img": "/img/c_ed_evo/Princess.png",
+          "href": "/card/detail/evo-princess",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "rage": {
+      "name": "Rage",
+      "rarity": "Epic",
+      "cardType": "spell",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Rage.png",
+      "href": "/card/detail/rage",
+      "properties": [
+        "anti-air-spell",
+        "low-damage-spell",
+        "spell"
+      ],
+      "flags": [
+        "level-independent"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "ram-rider": {
+      "name": "Ram Rider",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/RamRider.png",
+      "href": "/card/detail/ram-rider",
+      "properties": [
+        "anti-air-troop",
+        "building-chaser",
+        "can-activate-king",
+        "charges",
+        "fireball-bait",
+        "ground-troop",
+        "lightning-bait",
+        "log-bait",
+        "mini-tank",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "rascals": {
+      "name": "Rascals",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/Rascals.png",
+      "href": "/card/detail/rascals",
+      "properties": [
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-troop",
+        "log-bait",
+        "melee-short",
+        "mini-tank",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "rocket": {
+      "name": "Rocket",
+      "rarity": "Rare",
+      "cardType": "spell",
+      "elixir": 6,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Rocket.png",
+      "href": "/card/detail/rocket",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-spell",
+        "ground-attacking-splash",
+        "has-knockback",
+        "high-damage-spell",
+        "spell"
+      ],
+      "flags": [
+        "level-independent",
+        "pump-response"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "ronin": {
+      "name": "Ronin",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/Ronin.png",
+      "href": "/card/detail/ronin",
+      "properties": [
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-troop",
+        "lightning-bait",
+        "log-bait",
+        "melee-medium",
+        "mini-tank",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "royal-delivery": {
+      "name": "Royal Delivery",
+      "rarity": "Common",
+      "cardType": "spell",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": "long",
+      "img": "/img/c_ed/RoyalDelivery.png",
+      "href": "/card/detail/royal-delivery",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-spell",
+        "ground-attacking-splash",
+        "ground-troop",
+        "low-damage-spell",
+        "melee-long",
+        "spell"
+      ],
+      "flags": [
+        "level-independent"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "royal-ghost": {
+      "name": "Royal Ghost",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/Ghost.png",
+      "href": "/card/detail/royal-ghost",
+      "properties": [
+        "barbarian-barrel-bait",
+        "can-activate-king",
+        "ground-attacking-splash",
+        "ground-troop",
+        "melee-medium",
+        "mini-tank",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-royal-ghost",
+          "name": "Evo Royal Ghost",
+          "img": "/img/c_ed_evo/Ghost.png",
+          "href": "/card/detail/evo-royal-ghost",
+          "addedProperties": [
+            "spawner-troop"
+          ],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "royal-giant": {
+      "name": "Royal Giant",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 6,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/RG.png",
+      "href": "/card/detail/royal-giant",
+      "properties": [
+        "big-tank",
+        "building-chaser",
+        "ground-troop",
+        "log-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "strong-when-overleveled",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-royal-giant",
+          "name": "Evo Royal Giant",
+          "img": "/img/c_ed_evo/RG.png",
+          "href": "/card/detail/evo-royal-giant",
+          "addedProperties": [
+            "has-knockback"
+          ],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "royal-hogs": {
+      "name": "Royal Hogs",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/RoyalHogs.png",
+      "href": "/card/detail/royal-hogs",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "building-chaser",
+        "can-activate-king",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-troop",
+        "log-bait",
+        "poison-bait",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "swarm-troop",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "punishment",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-royal-hogs",
+          "name": "Evo Royal Hogs",
+          "img": "/img/c_ed_evo/RoyalHogs.png",
+          "href": "/card/detail/evo-royal-hogs",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "royal-recruits": {
+      "name": "Royal Recruits",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 7,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "long",
+      "img": "/img/c_ed/RoyalRecruits.png",
+      "href": "/card/detail/royal-recruits",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "log-bait",
+        "melee-long",
+        "poison-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "swarm-troop",
+        "tornado-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-royal-recruits",
+          "name": "Evo Royal Recruits",
+          "img": "/img/c_ed_evo/RoyalRecruits.png",
+          "href": "/card/detail/evo-royal-recruits",
+          "addedProperties": [
+            "charges"
+          ],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "rune-giant": {
+      "name": "Rune Giant",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/RuneGiant.png",
+      "href": "/card/detail/rune-giant",
+      "properties": [
+        "big-tank",
+        "building-chaser",
+        "ground-troop",
+        "melee-medium"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "skeleton-army": {
+      "name": "Skeleton Army",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/Skarmy.png",
+      "href": "/card/detail/skeleton-army",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "log-bait",
+        "melee-short",
+        "poison-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "swarm-troop",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "level-independent",
+        "strong-when-overleveled",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-skeleton-army",
+          "name": "Evo Skeleton Army",
+          "img": "/img/c_ed_evo/Skarmy.png",
+          "href": "/card/detail/evo-skeleton-army",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "skeleton-barrel": {
+      "name": "Skeleton Barrel",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/SkellyBarrel.png",
+      "href": "/card/detail/skeleton-barrel",
+      "properties": [
+        "air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "building-chaser",
+        "can-activate-king",
+        "fireball-bait",
+        "log-bait",
+        "poison-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "swarm-troop",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "punishment",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-skeleton-barrel",
+          "name": "Evo Skeleton Barrel",
+          "img": "/img/c_ed_evo/SkellyBarrel.png",
+          "href": "/card/detail/evo-skeleton-barrel",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "skeleton-dragons": {
+      "name": "Skeleton Dragons",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/SkeletonDragons.png",
+      "href": "/card/detail/skeleton-dragons",
+      "properties": [
+        "air-attacking-splasher",
+        "air-troop",
+        "anti-air-troop",
+        "arrows-bait",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "poison-bait",
+        "ranged-troop",
+        "royal-delivery-bait",
+        "snowball-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "skeleton-king": {
+      "name": "Skeleton King",
+      "rarity": "Champion",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/SkeletonKing.png",
+      "href": "/card/detail/skeleton-king",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "ground-troop",
+        "lightning-bait",
+        "log-bait",
+        "melee-medium",
+        "mini-tank",
+        "poison-bait",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "skeletons": {
+      "name": "Skeletons",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 1,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "short",
+      "img": "/img/c_ed/Skellies.png",
+      "href": "/card/detail/skeletons",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "cycle-card",
+        "earthquake-bait",
+        "ground-troop",
+        "log-bait",
+        "melee-short",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-skeletons",
+          "name": "Evo Skeletons",
+          "img": "/img/c_ed_evo/Skellies.png",
+          "href": "/card/detail/evo-skeletons",
+          "addedProperties": [
+            "spawner-troop"
+          ],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "sparky": {
+      "name": "Sparky",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 6,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Sparky.png",
+      "href": "/card/detail/sparky",
+      "properties": [
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "spear-goblins": {
+      "name": "Spear Goblins",
+      "rarity": "Common",
+      "cardType": "troop",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/SpearGobs.png",
+      "href": "/card/detail/spear-goblins",
+      "properties": [
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "cycle-card",
+        "earthquake-bait",
+        "ground-troop",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "spirit-empress": {
+      "name": "Spirit Empress",
+      "rarity": "Legendary",
+      "cardType": "troop",
+      "elixir": 6,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/SpiritEmpress.png",
+      "href": "/card/detail/spirit-empress",
+      "properties": [
+        "air-troop",
+        "anti-air-troop",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "melee-medium",
+        "mini-tank",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "suspicious-bush": {
+      "name": "Suspicious Bush",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/SuspiciousBush.png",
+      "href": "/card/detail/suspicious-bush",
+      "properties": [
+        "arrows-bait",
+        "building-chaser",
+        "cycle-card",
+        "fireball-bait",
+        "ground-troop",
+        "log-bait",
+        "poison-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-attack"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "tesla": {
+      "name": "Tesla",
+      "rarity": "Common",
+      "cardType": "building",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Tesla.png",
+      "href": "/card/detail/tesla",
+      "properties": [
+        "anti-air-troop",
+        "barbarian-barrel-bait",
+        "building",
+        "defensive-building",
+        "defensive-tower",
+        "earthquake-bait",
+        "fireball-bait",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "lightning-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-tesla",
+          "name": "Evo Tesla",
+          "img": "/img/c_ed_evo/Tesla.png",
+          "href": "/card/detail/evo-tesla",
+          "addedProperties": [
+            "resets"
+          ],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "the-log": {
+      "name": "The Log",
+      "rarity": "Legendary",
+      "cardType": "spell",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Log.png",
+      "href": "/card/detail/the-log",
+      "properties": [
+        "cycle-card",
+        "ground-attacking-splash",
+        "has-knockback",
+        "low-damage-spell",
+        "resets-charge",
+        "spell"
+      ],
+      "flags": [],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "three-musketeers": {
+      "name": "Three Musketeers",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 9,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/3M.png",
+      "href": "/card/detail/three-musketeers",
+      "properties": [
+        "anti-air-troop",
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense",
+        "weak-when-underleveled",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "tombstone": {
+      "name": "Tombstone",
+      "rarity": "Rare",
+      "cardType": "building",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Tombstone.png",
+      "href": "/card/detail/tombstone",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "building",
+        "defensive-building",
+        "earthquake-bait",
+        "fireball-bait",
+        "lightning-bait",
+        "log-bait",
+        "poison-bait",
+        "snowball-bait",
+        "spawner-building",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": {
+          "slug": "hero-tombstone",
+          "name": "Hero Tombstone",
+          "img": "/img/c_ed_hero/Tombstone.png",
+          "href": "/card/detail/hero-tombstone",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "tornado": {
+      "name": "Tornado",
+      "rarity": "Epic",
+      "cardType": "spell",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Tornado.png",
+      "href": "/card/detail/tornado",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-spell",
+        "ground-attacking-splash",
+        "has-knockback",
+        "low-damage-spell",
+        "spell"
+      ],
+      "flags": [
+        "level-independent"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "valkyrie": {
+      "name": "Valkyrie",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": "medium",
+      "img": "/img/c_ed/Valk.png",
+      "href": "/card/detail/valkyrie",
+      "properties": [
+        "barbarian-barrel-bait",
+        "can-activate-king",
+        "ground-attacking-splash",
+        "ground-troop",
+        "lightning-bait",
+        "melee-medium",
+        "mini-tank",
+        "rocket-bait",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "level-independent",
+        "threat-attack"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-valkyrie",
+          "name": "Evo Valkyrie",
+          "img": "/img/c_ed_evo/Valk.png",
+          "href": "/card/detail/evo-valkyrie",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": {
+          "slug": "hero-valkyrie",
+          "name": "Hero Valkyrie",
+          "img": "/img/c_ed_hero/Valk.png",
+          "href": "/card/detail/hero-valkyrie",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "vines": {
+      "name": "Vines",
+      "rarity": "Epic",
+      "cardType": "spell",
+      "elixir": 3,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Vines.png",
+      "href": "/card/detail/vines",
+      "properties": [
+        "anti-air-spell",
+        "medium-damage-spell",
+        "resets",
+        "resets-charge",
+        "spell"
+      ],
+      "flags": [
+        "level-independent",
+        "pump-response",
+        "threat-attack",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "void": {
+      "name": "Void",
+      "rarity": "Epic",
+      "cardType": "spell",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Void.png",
+      "href": "/card/detail/void",
+      "properties": [
+        "anti-air-spell",
+        "high-damage-spell",
+        "spell"
+      ],
+      "flags": [
+        "pump-response",
+        "threat-defense"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "wall-breakers": {
+      "name": "Wall Breakers",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/WallBreakers.png",
+      "href": "/card/detail/wall-breakers",
+      "properties": [
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "building-chaser",
+        "can-activate-king",
+        "fireball-bait",
+        "ground-troop",
+        "log-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "tornado-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "punishment",
+        "threat-attack",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-wall-breakers",
+          "name": "Evo Wall Breakers",
+          "img": "/img/c_ed_evo/WallBreakers.png",
+          "href": "/card/detail/evo-wall-breakers",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "witch": {
+      "name": "Witch",
+      "rarity": "Epic",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Witch.png",
+      "href": "/card/detail/witch",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-troop",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "spawner-troop",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-witch",
+          "name": "Evo Witch",
+          "img": "/img/c_ed_evo/Witch.png",
+          "href": "/card/detail/evo-witch",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "wizard": {
+      "name": "Wizard",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 5,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Wiz.png",
+      "href": "/card/detail/wizard",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-troop",
+        "barbarian-barrel-bait",
+        "fireball-bait",
+        "ground-attacking-splash",
+        "ground-troop",
+        "high-damage-anti-air",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "royal-delivery-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "threat-attack",
+        "threat-defense",
+        "weak-when-underleveled"
+      ],
+      "variants": {
+        "evo": {
+          "slug": "evo-wizard",
+          "name": "Evo Wizard",
+          "img": "/img/c_ed_evo/Wiz.png",
+          "href": "/card/detail/evo-wizard",
+          "addedProperties": [
+            "has-knockback"
+          ],
+          "addedFlags": []
+        },
+        "hero": {
+          "slug": "hero-wizard",
+          "name": "Hero Wizard",
+          "img": "/img/c_ed_hero/Wiz.png",
+          "href": "/card/detail/hero-wizard",
+          "addedProperties": [],
+          "addedFlags": []
+        }
+      }
+    },
+    "x-bow": {
+      "name": "X-Bow",
+      "rarity": "Epic",
+      "cardType": "building",
+      "elixir": 6,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/XBow.png",
+      "href": "/card/detail/x-bow",
+      "properties": [
+        "barbarian-barrel-bait",
+        "building",
+        "defensive-building",
+        "earthquake-bait",
+        "fireball-bait",
+        "high-damage-anti-ground",
+        "lightning-bait",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "rocket-bait",
+        "siege-tower",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment",
+        "punishment",
+        "threat-attack",
+        "threat-defense",
+        "win-condition"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    },
+    "zap": {
+      "name": "Zap",
+      "rarity": "Common",
+      "cardType": "spell",
+      "elixir": 2,
+      "isDynamicCost": false,
+      "directDamage": true,
+      "meleeRange": null,
+      "img": "/img/c_ed/Zap.png",
+      "href": "/card/detail/zap",
+      "properties": [
+        "air-attacking-splasher",
+        "anti-air-spell",
+        "cycle-card",
+        "ground-attacking-splash",
+        "low-damage-spell",
+        "resets",
+        "resets-charge",
+        "spell"
+      ],
+      "flags": [],
+      "variants": {
+        "evo": {
+          "slug": "evo-zap",
+          "name": "Evo Zap",
+          "img": "/img/c_ed_evo/Zap.png",
+          "href": "/card/detail/evo-zap",
+          "addedProperties": [],
+          "addedFlags": []
+        },
+        "hero": null
+      }
+    },
+    "zappies": {
+      "name": "Zappies",
+      "rarity": "Rare",
+      "cardType": "troop",
+      "elixir": 4,
+      "isDynamicCost": false,
+      "directDamage": false,
+      "meleeRange": null,
+      "img": "/img/c_ed/Zappies.png",
+      "href": "/card/detail/zappies",
+      "properties": [
+        "anti-air-troop",
+        "arrows-bait",
+        "barbarian-barrel-bait",
+        "earthquake-bait",
+        "fireball-bait",
+        "ground-troop",
+        "log-bait",
+        "poison-bait",
+        "ranged-troop",
+        "resets",
+        "resets-charge",
+        "royal-delivery-bait",
+        "snowball-bait",
+        "zap-bait"
+      ],
+      "flags": [
+        "elixir-investment"
+      ],
+      "variants": {
+        "evo": null,
+        "hero": null
+      }
+    }
+  }
+}
