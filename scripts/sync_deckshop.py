@@ -19,6 +19,51 @@ PROP_PROBES = ["melee-medium", "anti-air-troop", "big-tank", "mini-tank", "reset
 FLAG_PROBES = ["level-independent", "win-condition", "weak-when-underleveled"]
 RARITIES = ("Champion", "Legendary", "Epic", "Rare", "Common")
 
+FLAG_TAG_KEYS = (
+    "level-independent",
+    "strong-when-overleveled",
+    "weak-when-underleveled",
+)
+
+PROP_TAG_KEYS = (
+    "melee-long",
+    "air-troop",
+    "spawner-troop",
+    "melee-medium",
+    "melee-short",
+    "ranged-troop",
+    "air-attacking-splasher",
+    "ground-attacking-splash",
+    "high-damage-anti-air",
+    "high-damage-anti-ground",
+    "building-chaser",
+    "charges",
+    "has-knockback",
+    "resets",
+    "resets-charge",
+    "defensive-building",
+    "defensive-tower",
+    "siege-tower",
+    "spawner-building",
+    "anti-air-spell",
+    "high-damage-spell",
+    "low-damage-spell",
+    "medium-damage-spell",
+    "can-activate-king",
+    "cycle-card",
+    "heals",
+)
+
+CRITICAL_TAGS = (
+    "level-independent",
+    "weak-when-underleveled",
+    "resets",
+    "resets-charge",
+    "anti-air-spell",
+    "high-damage-anti-air",
+    "has-knockback",
+)
+
 NOISE_PATTERNS = (
     "/logo", "favicon", "discord", "twitter", "youtube",
     "supercell", "pass-royale", "/store", "/img/flags/",
@@ -39,6 +84,26 @@ def make_diag(url, status, headers, html):
         "cfRay": (headers or {}).get("cf-ray"),
         "bodyPreview": re.sub(r"\s+", " ", html or "").strip()[:250],
     }
+
+
+def find_section_cards(sections, candidates):
+    lower_map = {k.strip().lower(): v for k, v in sections.items()}
+    for name in candidates:
+        vals = lower_map.get(name.strip().lower())
+        if vals:
+            return list(dict.fromkeys(vals))
+    return []
+
+
+def union_lists(*lists):
+    seen = set()
+    out = []
+    for lst in lists:
+        for item in lst:
+            if item not in seen:
+                seen.add(item)
+                out.append(item)
+    return out
 
 
 class CffiFetcher:
@@ -399,9 +464,47 @@ def compute_diff(prev, curr):
     }
 
 
+def build_legacy_sections(sections, properties, flags):
+    primary_categories = {
+        "Spells": find_section_cards(sections, ("Spells",)) or list(properties.get("spell", {}).get("cards", [])),
+        "Buildings": find_section_cards(sections, ("Buildings",)) or list(properties.get("building", {}).get("cards", [])),
+        "win-condition": list(flags.get("win-condition", {}).get("cards", [])),
+        "anti-air-troop": list(properties.get("anti-air-troop", {}).get("cards", [])),
+        "big-tank": list(properties.get("big-tank", {}).get("cards", [])),
+        "mini-tank": list(properties.get("mini-tank", {}).get("cards", [])),
+        "swarm-troop": list(properties.get("swarm-troop", {}).get("cards", [])),
+    }
+
+    spawners_base = find_section_cards(sections, ("Spawners",)) or [
+        s for s in properties.get("spawner-building", {}).get("cards", [])
+        if not s.startswith(("evo-", "hero-"))
+    ]
+
+    melee_cards = find_section_cards(sections, ("Melee",)) or union_lists(
+        properties.get("melee-short", {}).get("cards", []),
+        properties.get("melee-medium", {}).get("cards", []),
+        properties.get("melee-long", {}).get("cards", []),
+    )
+
+    tags_categories = {
+        "Defensive towers": find_section_cards(sections, ("Defensive towers",)) or list(properties.get("defensive-tower", {}).get("cards", [])),
+        "Siege buildings": find_section_cards(sections, ("Siege buildings", "Siege")) or list(properties.get("siege-tower", {}).get("cards", [])),
+        "Spawners": spawners_base,
+        "Melee": melee_cards,
+        "Ranged": find_section_cards(sections, ("Ranged",)) or list(properties.get("ranged-troop", {}).get("cards", [])),
+    }
+
+    for k in FLAG_TAG_KEYS:
+        tags_categories[k] = list(flags.get(k, {}).get("cards", []))
+    for k in PROP_TAG_KEYS:
+        tags_categories[k] = list(properties.get(k, {}).get("cards", []))
+
+    return primary_categories, tags_categories
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", default="data/master_dictionary_v2.json")
+    parser.add_argument("--out", default="data/master_dictionary.json")
     parser.add_argument("--status-out", default="data/sync_status.json")
     parser.add_argument("--trigger", default="manual")
     parser.add_argument("--engine", choices=("curl_cffi", "playwright"), default="curl_cffi")
@@ -441,10 +544,10 @@ def main():
             last_diag = make_diag(final_url, status, list_headers, list_html)
             raise RuntimeError("No base rarity sections parsed from card/list")
 
-        spells_set = set(sections.get("Spells", [])) | set(properties.get("spell", {}).get("cards", []))
-        buildings_set = set(sections.get("Buildings", [])) | set(properties.get("building", {}).get("cards", []))
-        direct_damage_set = set(sections.get("Direct damage", []))
-        by_elixir_order = sections.get("By Elixir", [])
+        spells_set = set(find_section_cards(sections, ("Spells",))) | set(properties.get("spell", {}).get("cards", []))
+        buildings_set = set(find_section_cards(sections, ("Buildings",))) | set(properties.get("building", {}).get("cards", []))
+        direct_damage_set = set(find_section_cards(sections, ("Direct damage",)))
+        by_elixir_order = find_section_cards(sections, ("By Elixir",))
 
         prop_members = {p: set(d["cards"]) for p, d in properties.items()}
         flag_members = {f: set(d["cards"]) for f, d in flags.items()}
@@ -454,7 +557,7 @@ def main():
             for s in prop_members.get(f"melee-{lvl}", set()):
                 melee_map[s] = lvl
 
-        prev_cards = (prev or {}).get("cards", {})
+        prev_cards = (prev or {}).get("cards", {}) if isinstance((prev or {}).get("cards"), dict) else {}
         cards = {}
         elixir_resolved = 0
         elixir_missing = []
@@ -507,8 +610,8 @@ def main():
                 "variants": {"evo": None, "hero": None},
             }
 
-        evo_slugs = set(sections.get("With evolutions", []))
-        hero_slugs = set(sections.get("Hero", []))
+        evo_slugs = set(find_section_cards(sections, ("With evolutions",)))
+        hero_slugs = set(find_section_cards(sections, ("Hero",)))
         for members in list(prop_members.values()) + list(flag_members.values()):
             for s in members:
                 if s.startswith("evo-"):
@@ -535,6 +638,8 @@ def main():
                     "addedFlags": added_flags,
                 }
 
+        primary_categories, tags_categories = build_legacy_sections(sections, properties, flags)
+
         errors = []
         if failed_urls:
             errors.append(f"failed_urls={len(failed_urls)}")
@@ -549,17 +654,27 @@ def main():
         empty_groups = [k for k, v in {**properties, **flags}.items() if not v["cards"]]
         if empty_groups:
             errors.append(f"empty_groups={empty_groups}")
+        empty_primary = [k for k, v in primary_categories.items() if not v]
+        if empty_primary:
+            errors.append(f"empty_primary={empty_primary}")
+        empty_critical_tags = [k for k in CRITICAL_TAGS if not tags_categories.get(k)]
+        if empty_critical_tags:
+            errors.append(f"empty_critical_tags={empty_critical_tags}")
 
         if errors:
             raise RuntimeError("Validation gate blocked overwrite: " + "; ".join(errors))
 
         evo_count = sum(1 for c in cards.values() if c["variants"]["evo"])
         hero_count = sum(1 for c in cards.values() if c["variants"]["hero"])
+        scraped_at = now_iso()
 
         output = {
+            "PRIMARY_CATEGORIES": primary_categories,
+            "TAGS_CATEGORIES": tags_categories,
             "meta": {
                 "schemaVersion": 2,
-                "scrapedAt": now_iso(),
+                "scrapedAt": scraped_at,
+                "updatedAt": scraped_at,
                 "sources": {
                     "cardList": CARD_LIST_URL,
                     "propertyIndex": prop_index_url,
@@ -589,7 +704,7 @@ def main():
                 "engine": args.engine,
                 "triggeredBy": args.trigger,
                 "forceFullRefresh": args.force_full_refresh,
-                "updatedAt": output["meta"]["scrapedAt"],
+                "updatedAt": scraped_at,
                 "durationSec": round(time.time() - started, 1),
                 "counts": output["meta"]["counts"],
                 "elixirResolved": elixir_resolved,
