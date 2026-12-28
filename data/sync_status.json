@@ -3,8 +3,8 @@
   "engine": "curl_cffi",
   "triggeredBy": "workflow_dispatch",
   "forceFullRefresh": false,
-  "updatedAt": "2026-12-28T07:19:04.123982Z",
-  "durationSec": 23.3,
+  "updatedAt": "2026-12-28T07:30:01.533766Z",
+  "durationSec": 67.3,
   "counts": {
     "baseCards": 124,
     "evos": 46,
@@ -17,18 +17,7 @@
   "elixirMissingCount": 0,
   "elixirMissingSample": [],
   "diff": {
-    "isInitial": false,
-    "addedCards": [],
-    "removedCards": [],
-    "addedEvos": [],
-    "removedEvos": [],
-    "addedHeroes": [],
-    "removedHeroes": [],
-    "addedProperties": [],
-    "removedProperties": [],
-    "addedFlags": [],
-    "removedFlags": [],
-    "elixirChanges": []
+    "isInitial": true
   },
   "error": null,
   "diagnostics": null
