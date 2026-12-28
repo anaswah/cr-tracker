@@ -11,7 +11,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
-import requests
 from bs4 import BeautifulSoup
 
 BASE_URL = "https://www.deckshop.pro"
@@ -19,16 +18,6 @@ CARD_LIST_URL = f"{BASE_URL}/card/list"
 PROP_PROBES = ["melee-medium", "anti-air-troop", "big-tank", "mini-tank", "resets"]
 FLAG_PROBES = ["level-independent", "win-condition", "weak-when-underleveled"]
 RARITIES = ("Champion", "Legendary", "Epic", "Rare", "Common")
-
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/131.0.0.0 Safari/537.36"
-    ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
-}
 
 NOISE_PATTERNS = (
     "/logo", "favicon", "discord", "twitter", "youtube",
@@ -41,16 +30,119 @@ def now_iso():
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def fetch_html(session, url, retries=2):
-    last_err = None
-    for attempt in range(retries + 1):
+def make_diag(url, status, headers, html):
+    return {
+        "url": url,
+        "status": status,
+        "server": (headers or {}).get("server"),
+        "cfMitigated": (headers or {}).get("cf-mitigated"),
+        "cfRay": (headers or {}).get("cf-ray"),
+        "bodyPreview": re.sub(r"\s+", " ", html or "").strip()[:250],
+    }
+
+
+class CffiFetcher:
+    def __init__(self):
+        from curl_cffi import requests as cffi_requests
+        self._session = cffi_requests.Session(impersonate="chrome")
+
+    def fetch(self, url, retries=2):
+        last_err = None
+        for attempt in range(retries + 1):
+            try:
+                resp = self._session.get(
+                    url,
+                    headers={"Accept-Language": "en-US,en;q=0.9"},
+                    timeout=25,
+                )
+                headers = {k.lower(): v for k, v in resp.headers.items()}
+                return resp.status_code, str(resp.url), resp.text, headers
+            except Exception as exc:
+                last_err = exc
+                time.sleep(1.5 * (attempt + 1))
+        raise RuntimeError(f"Failed fetching {url}: {last_err}")
+
+    def close(self):
+        self._session.close()
+
+
+class PlaywrightFetcher:
+    def __init__(self):
+        from playwright.sync_api import sync_playwright
+        self._pw = sync_playwright().start()
+        self._browser = self._pw.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled"],
+        )
+        temp_ctx = self._browser.new_context(locale="en-US")
+        temp_page = temp_ctx.new_page()
+        ua = temp_page.evaluate("navigator.userAgent").replace("HeadlessChrome", "Chrome")
+        temp_ctx.close()
+
+        self._context = self._browser.new_context(locale="en-US", user_agent=ua)
+        self._page = self._context.new_page()
+        self._bootstrapped = False
+
+    def _wait_if_challenge(self, timeout_sec=18):
+        deadline = time.time() + timeout_sec
+        saw_challenge = False
+        while time.time() < deadline:
+            title = (self._page.title() or "").lower()
+            if "just a moment" in title or "attention required" in title:
+                saw_challenge = True
+                self._page.wait_for_timeout(1000)
+                continue
+            return saw_challenge
+        return saw_challenge
+
+    def _goto(self, url, wait_sec=18):
+        resp = self._page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        self._wait_if_challenge(wait_sec)
+        status = resp.status if resp else 0
+        headers = {k.lower(): v for k, v in (resp.headers.items() if resp else [])}
+        html = self._page.content()
+        title = (self._page.title() or "").lower()
+        if (
+            status in (403, 503)
+            and "/card/detail/" in html
+            and "just a moment" not in title
+            and "attention required" not in title
+        ):
+            status = 200
+        return status, self._page.url, html, headers
+
+    def fetch(self, url, retries=2):
+        last_err = None
+        for attempt in range(retries + 1):
+            try:
+                if not self._bootstrapped:
+                    self._bootstrapped = True
+                    return self._goto(url, wait_sec=18)
+
+                res = self._page.evaluate(
+                    """async (targetUrl) => {
+                        const r = await fetch(targetUrl, { credentials: "same-origin" });
+                        const text = await r.text();
+                        const headers = {};
+                        r.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
+                        return { status: r.status, url: r.url, text, headers };
+                    }""",
+                    url,
+                )
+                if res["status"] in (403, 503):
+                    return self._goto(url, wait_sec=12)
+                return res["status"], res["url"], res["text"], res["headers"]
+            except Exception as exc:
+                last_err = exc
+                time.sleep(1.5 * (attempt + 1))
+        raise RuntimeError(f"Failed fetching {url}: {last_err}")
+
+    def close(self):
         try:
-            resp = session.get(url, headers=HEADERS, timeout=25)
-            return resp.status_code, resp.url, resp.text
-        except requests.RequestException as exc:
-            last_err = exc
-            time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"Failed fetching {url}: {last_err}")
+            self._context.close()
+            self._browser.close()
+        finally:
+            self._pw.stop()
 
 
 def in_chrome(tag):
@@ -169,7 +261,7 @@ def parse_card_list(soup):
     return sections, card_meta
 
 
-def scrape_filter_group(session, group, probes, failed_urls):
+def scrape_filter_group(fetcher, group, probes, failed_urls):
     index_slug = None
     index_html = None
     index_soup = None
@@ -177,7 +269,7 @@ def scrape_filter_group(session, group, probes, failed_urls):
 
     for candidate in probes:
         url = f"{BASE_URL}/card/{group}/{candidate}"
-        status, final_url, html = fetch_html(session, url)
+        status, _, html, _ = fetcher.fetch(url)
         if status != 200:
             continue
         soup = BeautifulSoup(html, "html.parser")
@@ -199,7 +291,7 @@ def scrape_filter_group(session, group, probes, failed_urls):
             status, html = 200, index_html
         else:
             time.sleep(0.25)
-            status, _, html = fetch_html(session, meta["url"])
+            status, _, html, _ = fetcher.fetch(meta["url"])
 
         if status != 200:
             failed_urls.append({"url": meta["url"], "status": status, "reason": "http_error"})
@@ -312,6 +404,7 @@ def main():
     parser.add_argument("--out", default="data/master_dictionary_v2.json")
     parser.add_argument("--status-out", default="data/sync_status.json")
     parser.add_argument("--trigger", default="manual")
+    parser.add_argument("--engine", choices=("curl_cffi", "playwright"), default="curl_cffi")
     parser.add_argument("--force-full-refresh", action="store_true")
     parser.add_argument("--skip-elixir", action="store_true")
     parser.add_argument("--allow-drop", action="store_true")
@@ -321,19 +414,23 @@ def main():
     status_path = Path(args.status_out)
     prev = load_previous(out_path)
     started = time.time()
+    last_diag = None
+    fetcher = None
 
     try:
-        session = requests.Session()
+        fetcher = CffiFetcher() if args.engine == "curl_cffi" else PlaywrightFetcher()
         failed_urls = []
 
-        status, _, list_html = fetch_html(session, CARD_LIST_URL)
+        status, final_url, list_html, list_headers = fetcher.fetch(CARD_LIST_URL)
         if status != 200:
+            last_diag = make_diag(final_url, status, list_headers, list_html)
             raise RuntimeError(f"card/list returned HTTP {status}")
+
         list_soup = BeautifulSoup(list_html, "html.parser")
         sections, card_meta = parse_card_list(list_soup)
 
-        prop_index_url, properties = scrape_filter_group(session, "property", PROP_PROBES, failed_urls)
-        flag_index_url, flags = scrape_filter_group(session, "flag", FLAG_PROBES, failed_urls)
+        prop_index_url, properties = scrape_filter_group(fetcher, "property", PROP_PROBES, failed_urls)
+        flag_index_url, flags = scrape_filter_group(fetcher, "flag", FLAG_PROBES, failed_urls)
 
         rarity_by_slug = {}
         for rarity in RARITIES:
@@ -341,6 +438,7 @@ def main():
                 rarity_by_slug[slug] = rarity
 
         if not rarity_by_slug:
+            last_diag = make_diag(final_url, status, list_headers, list_html)
             raise RuntimeError("No base rarity sections parsed from card/list")
 
         spells_set = set(sections.get("Spells", [])) | set(properties.get("spell", {}).get("cards", []))
@@ -383,7 +481,7 @@ def main():
                     detail_url = urljoin(BASE_URL, meta.get("href") or f"/card/detail/{slug}")
                     time.sleep(0.15)
                     try:
-                        d_status, _, d_html = fetch_html(session, detail_url, retries=1)
+                        d_status, _, d_html, _ = fetcher.fetch(detail_url, retries=1)
                         if d_status == 200:
                             elixir_val = extract_elixir_cost(d_html)
                     except Exception:
@@ -409,7 +507,6 @@ def main():
                 "variants": {"evo": None, "hero": None},
             }
 
-        # Attach Evo and Hero variants as deltas against their base card
         evo_slugs = set(sections.get("With evolutions", []))
         hero_slugs = set(sections.get("Hero", []))
         for members in list(prop_members.values()) + list(flag_members.values()):
@@ -438,7 +535,6 @@ def main():
                     "addedFlags": added_flags,
                 }
 
-        # Validation gate
         errors = []
         if failed_urls:
             errors.append(f"failed_urls={len(failed_urls)}")
@@ -490,6 +586,7 @@ def main():
             status_path,
             {
                 "status": "success",
+                "engine": args.engine,
                 "triggeredBy": args.trigger,
                 "forceFullRefresh": args.force_full_refresh,
                 "updatedAt": output["meta"]["scrapedAt"],
@@ -500,25 +597,34 @@ def main():
                 "elixirMissingSample": elixir_missing[:10],
                 "diff": diff,
                 "error": None,
+                "diagnostics": None,
             },
         )
-        print(json.dumps({"ok": True, "counts": output["meta"]["counts"], "elixirResolved": elixir_resolved}, ensure_ascii=False))
+        print(json.dumps({"ok": True, "engine": args.engine, "counts": output["meta"]["counts"], "elixirResolved": elixir_resolved}, ensure_ascii=False))
 
     except Exception as exc:
         write_json_atomic(
             status_path,
             {
                 "status": "failed",
+                "engine": args.engine,
                 "triggeredBy": args.trigger,
                 "forceFullRefresh": args.force_full_refresh,
                 "updatedAt": now_iso(),
                 "durationSec": round(time.time() - started, 1),
                 "counts": (prev or {}).get("meta", {}).get("counts"),
                 "error": str(exc),
+                "diagnostics": last_diag,
             },
         )
         print(f"ERROR: {exc}", file=sys.stderr)
+        if last_diag:
+            print(f"DIAG: {json.dumps(last_diag, ensure_ascii=False)}", file=sys.stderr)
         sys.exit(1)
+
+    finally:
+        if fetcher is not None:
+            fetcher.close()
 
 
 if __name__ == "__main__":
