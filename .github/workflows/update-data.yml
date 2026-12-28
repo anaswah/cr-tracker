@@ -2,7 +2,7 @@ name: Update DeckShop Data
 
 on:
   schedule:
-    - cron: "0 3 * * 1" # كل إثنين 06:00 صباحًا بتوقيت عمّان
+    - cron: "0 3 * * 1"
   workflow_dispatch:
     inputs:
       force_full_refresh:
@@ -29,11 +29,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4
+      - name: Install fast dependencies
+        run: pip install curl_cffi beautifulsoup4
 
-      - name: Run DeckShop sync
-        id: sync
+      - name: Run DeckShop sync (fast curl_cffi)
+        id: sync_fast
         continue-on-error: true
         run: |
           FORCE_FLAG=""
@@ -41,25 +41,54 @@ jobs:
             FORCE_FLAG="--force-full-refresh"
           fi
           python scripts/sync_deckshop.py \
+            --engine curl_cffi \
+            --trigger "${{ github.event_name }}" \
+            $FORCE_FLAG
+
+      - name: Install Playwright fallback
+        if: steps.sync_fast.outcome != 'success'
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Run DeckShop sync (Playwright fallback)
+        id: sync_pw
+        if: steps.sync_fast.outcome != 'success'
+        continue-on-error: true
+        run: |
+          FORCE_FLAG=""
+          if [ "${{ inputs.force_full_refresh }}" = "true" ]; then
+            FORCE_FLAG="--force-full-refresh"
+          fi
+          python scripts/sync_deckshop.py \
+            --engine playwright \
             --trigger "${{ github.event_name }}" \
             $FORCE_FLAG
 
       - name: Commit updated data
         if: always()
+        env:
+          FAST_OUTCOME: ${{ steps.sync_fast.outcome }}
+          PW_OUTCOME: ${{ steps.sync_pw.outcome }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/sync_status.json
-          if [ "${{ steps.sync.outcome }}" = "success" ]; then
+          if [ "$FAST_OUTCOME" = "success" ] || [ "$PW_OUTCOME" = "success" ]; then
             git add data/master_dictionary_v2.json
           fi
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: sync DeckShop data (${{ github.event_name }} - ${{ steps.sync.outcome }})"
+            if [ "$FAST_OUTCOME" = "success" ] || [ "$PW_OUTCOME" = "success" ]; then
+              RESULT="success"
+            else
+              RESULT="failed"
+            fi
+            git commit -m "chore: sync DeckShop data (${{ github.event_name }} - $RESULT)"
             git push
           fi
 
       - name: Fail job if sync failed
-        if: steps.sync.outcome != 'success'
+        if: steps.sync_fast.outcome != 'success' && steps.sync_pw.outcome != 'success'
         run: exit 1
