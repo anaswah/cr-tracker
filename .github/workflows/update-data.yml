@@ -1,0 +1,65 @@
+name: Update DeckShop Data
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # كل إثنين 06:00 صباحًا بتوقيت عمّان
+  workflow_dispatch:
+    inputs:
+      force_full_refresh:
+        description: "إعادة فحص الإكسير والصور لكل البطاقات"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deckshop-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Run DeckShop sync
+        id: sync
+        continue-on-error: true
+        run: |
+          FORCE_FLAG=""
+          if [ "${{ inputs.force_full_refresh }}" = "true" ]; then
+            FORCE_FLAG="--force-full-refresh"
+          fi
+          python scripts/sync_deckshop.py \
+            --trigger "${{ github.event_name }}" \
+            $FORCE_FLAG
+
+      - name: Commit updated data
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sync_status.json
+          if [ "${{ steps.sync.outcome }}" = "success" ]; then
+            git add data/master_dictionary_v2.json
+          fi
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: sync DeckShop data (${{ github.event_name }} - ${{ steps.sync.outcome }})"
+            git push
+          fi
+
+      - name: Fail job if sync failed
+        if: steps.sync.outcome != 'success'
+        run: exit 1
