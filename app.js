@@ -332,6 +332,9 @@ function runAIHolisticAnalysis(globalCards, deckCardIDs, playerTag, includeTower
         if (isEvoUnlocked && isHeroUnlocked) (info.heroEvoTags || []).forEach(t => activeTagSet.add(t));
         const activeTags = [...activeTagSet];
 
+        let score = 0;
+        const reasons = [];
+
         // ج) فجوة المستوى المستمرة بدون قفزة عند 2
         const gapFromAvg = accountAverage - c.actualLvl;
         if (gapFromAvg > 0) {
