@@ -1,0 +1,9 @@
+{
+  "status": "failed",
+  "triggeredBy": "workflow_dispatch",
+  "forceFullRefresh": true,
+  "updatedAt": "2026-12-28T05:56:09.058215Z",
+  "durationSec": 0.1,
+  "counts": null,
+  "error": "card/list returned HTTP 403"
+}
