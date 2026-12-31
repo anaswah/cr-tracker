@@ -265,7 +265,13 @@ function runAIHolisticAnalysis(globalCards, deckCardIDs, playerTag, includeTower
     let nonMaxMinLvl = MAX_LEVEL;
     let nonMaxMaxLvl = 0;
 
-    // 1. حساب متوسط الحساب الكلي ومتوسط وتفاوت البطاقات غير الماكس ومتوسط كل فئة
+    let deckCombatTotalLvl = 0;
+    let deckCombatCount = 0;
+    let deckNonMaxCount = 0;
+    let deckNonMaxMinLvl = MAX_LEVEL;
+    let deckNonMaxMaxLvl = 0;
+
+    // 1. حساب متوسط الحساب الكلي، متوسط وتفاوت غير الماكس، متوسط كل فئة، وإحصاءات التشكيلة الأساسية (القتالية فقط)
     globalCards.forEach(c => {
         if (c.status === "Not Owned") return;
         const info = getCardInfo(c.cleanName, c.isTower);
@@ -282,6 +288,17 @@ function runAIHolisticAnalysis(globalCards, deckCardIDs, playerTag, includeTower
             if (c.actualLvl > nonMaxMaxLvl) nonMaxMaxLvl = c.actualLvl;
         }
 
+        const inMainDeckForStats = Boolean(deckCardIDs && deckCardIDs.has(c.id));
+        if (inMainDeckForStats && !isTowerCard) {
+            deckCombatTotalLvl += c.actualLvl;
+            deckCombatCount++;
+            if (c.actualLvl < MAX_LEVEL) {
+                deckNonMaxCount++;
+                if (c.actualLvl < deckNonMaxMinLvl) deckNonMaxMinLvl = c.actualLvl;
+                if (c.actualLvl > deckNonMaxMaxLvl) deckNonMaxMaxLvl = c.actualLvl;
+            }
+        }
+
         if (!categoryStats[info.primary]) categoryStats[info.primary] = { sum: 0, count: 0 };
         categoryStats[info.primary].sum += c.actualLvl;
         categoryStats[info.primary].count++;
@@ -291,7 +308,10 @@ function runAIHolisticAnalysis(globalCards, deckCardIDs, playerTag, includeTower
     const nonMaxAverage = nonMaxCardCount > 0 ? (nonMaxTotalLvl / nonMaxCardCount) : accountAverage;
     const nonMaxSpread = nonMaxCardCount > 0 ? Math.max(0, nonMaxMaxLvl - nonMaxMinLvl) : 0;
 
-    // 2. حارس التوازن: لا يفرض فئة أضعف إلا عند وجود فجوة حقيقية (>= 0.5 لفل بين أعلى وأقل فئة)
+    const deckCombatAverage = deckCombatCount > 0 ? (deckCombatTotalLvl / deckCombatCount) : accountAverage;
+    const deckNonMaxSpread = deckNonMaxCount > 0 ? Math.max(0, deckNonMaxMaxLvl - deckNonMaxMinLvl) : 0;
+
+    // 2. حارس التوازن للكولكشن: لا يفرض فئة أضعف إلا عند وجود فجوة حقيقية (>= 0.5 لفل بين أعلى وأقل فئة)
     let lowestAvg = 99;
     const categoryAveragesRaw = {};
     const categoryAverages = {};
@@ -325,8 +345,10 @@ function runAIHolisticAnalysis(globalCards, deckCardIDs, playerTag, includeTower
     const TIER_1_TAGS = ['resets', 'resets-charge', 'anti-air-spell', 'high-damage-anti-air', 'has-knockback'];
     const TIER_2_TAGS = ['ground-attacking-splash', 'air-attacking-splasher', 'charges', 'building-chaser', 'spawner-troop', 'spawner-building'];
 
-    // 3. المرحلة الأولى (الطبقة الثالثة): حساب قيمة كل بطاقة الأساسية بدون خلطها مع أولوية الطبقات
-    const rawEntries = [];
+    // 3. المرحلة الأولى: حساب النقاط الأساسية لكل بطاقة حسب مسارها (تشكيلة قتالية / برج تشكيلة / كولكشن)
+    const colEntries = [];
+    const deckCombatEntries = [];
+    const deckTowerEntries = [];
 
     globalCards.forEach(c => {
         if (c.status === "Not Owned" || c.actualLvl >= MAX_LEVEL) return;
@@ -337,7 +359,7 @@ function runAIHolisticAnalysis(globalCards, deckCardIDs, playerTag, includeTower
 
         const isReady = (c.pctToNext >= 1);
         const inMainDeck = Boolean(deckCardIDs && deckCardIDs.has(c.id));
-        const isWeakestCat = isCategoryImbalanced && weakestCategories.some(
+        const isWeakestCat = !inMainDeck && isCategoryImbalanced && weakestCategories.some(
             cat => String(cat).toLowerCase() === String(info.primary).toLowerCase()
         );
         const { isEvoUnlocked, isHeroUnlocked } = detectUnlockedSpecialFlags(c);
@@ -351,8 +373,121 @@ function runAIHolisticAnalysis(globalCards, deckCardIDs, playerTag, includeTower
 
         let baseScore = 0;
         const baseReasons = [];
+        const nextLevel = c.actualLvl + 1;
 
-        // أ) فجوة المستوى مقارنة بمتوسط البطاقات غير الماكس فقط (تشتغل على أي لفل)
+        if (inMainDeck && isTowerCard) {
+            // برج التشكيلة: يظل في ذيل طبقة التشكيلة بدون مزاحمة الـ 8 بطاقات القتالية
+            if (!isReady) {
+                const stockPts = Math.round(c.pctToNext * 8);
+                if (stockPts > 0) {
+                    baseScore += stockPts;
+                    baseReasons.push(`Stock Progress (+${stockPts})`);
+                }
+                if ((c.rarityKey === "legendary" || c.rarityKey === "champion") && c.pctToNext < 0.9) {
+                    baseScore -= 4;
+                    baseReasons.push("Main Deck Rarity Delay (-4)");
+                }
+            }
+
+            deckTowerEntries.push({
+                card: c,
+                baseScore,
+                baseReasons,
+                category: info.primary,
+                track: isReady ? "ready" : "focus",
+                nextLevel,
+                upgradeCost: GOLD_LADDER[nextLevel] || 0,
+                inMainDeck: true,
+                isTowerCard: true
+            });
+            return;
+        }
+
+        if (inMainDeck) {
+            // البطاقات القتالية داخل التشكيلة: تدرّج صارم لفل بلَفل + كسر تعادل عادل داخل نفس اللفل فقط
+            const deckGap = Math.max(0, deckNonMaxMaxLvl - c.actualLvl);
+
+            // أ) Evo / Hero (لترتيب نفس اللفل فقط)
+            if (isEvoUnlocked && isHeroUnlocked) {
+                baseScore += 25;
+                baseReasons.push("Evo + Hero Unlocked (+25)");
+            } else if (isEvoUnlocked) {
+                baseScore += 15;
+                baseReasons.push("Evo Unlocked (+15)");
+            } else if (isHeroUnlocked) {
+                baseScore += 15;
+                baseReasons.push("Hero Unlocked (+15)");
+            }
+
+            // ب) كسر التعادل الميكانيكي (مخفف بسقف +2 داخل التشكيلة حتى لا تتغلب التعويذات تلقائياً)
+            let utilityRaw = 0;
+            activeTags.forEach(t => {
+                if (TIER_1_TAGS.includes(t)) utilityRaw += 3;
+                else if (TIER_2_TAGS.includes(t)) utilityRaw += 1;
+            });
+            const tagScore = Math.min(2, utilityRaw);
+            if (tagScore > 0) {
+                baseScore += tagScore;
+                baseReasons.push(
+                    utilityRaw > 2
+                        ? `Mechanical Utility (+${tagScore}, deck cap)`
+                        : `Mechanical Utility (+${tagScore})`
+                );
+            }
+
+            // ج) حساسية المستوى مرتبطة بمتوسط وتفاوت التشكيلة نفسها
+            const hasWeakUnderleveled = activeTagSet.has("weak-when-underleveled");
+            const hasLevelIndependent = activeTagSet.has("level-independent");
+            const isBelowDeckAvg = (deckCombatAverage - c.actualLvl) > 0.001;
+
+            if (hasWeakUnderleveled && isBelowDeckAvg && !hasLevelIndependent) {
+                baseScore += 15;
+                baseReasons.push("Critical if underleveled (+15)");
+            } else if (hasLevelIndependent && !(hasWeakUnderleveled && isBelowDeckAvg)) {
+                const rawContextPenalty = 3 + Math.min(9, Math.round(deckNonMaxSpread * 2));
+                const behindRelief = deckGap > 0.5
+                    ? Math.min(6, Math.round((deckGap - 0.5) * 2))
+                    : 0;
+                const specialScale = (isEvoUnlocked && isHeroUnlocked)
+                    ? 0.35
+                    : (isEvoUnlocked || isHeroUnlocked) ? 0.65 : 1.0;
+
+                const liPenalty = Math.max(1, Math.round((rawContextPenalty - behindRelief) * specialScale * 0.5));
+                baseScore -= liPenalty;
+                baseReasons.push(`Level Independent (-${liPenalty})`);
+            }
+
+            // د) قواعد مسار Next Focus فقط
+            if (!isReady) {
+                const stockPts = Math.round(c.pctToNext * 8);
+                if (stockPts > 0) {
+                    baseScore += stockPts;
+                    baseReasons.push(`Stock Progress (+${stockPts})`);
+                }
+                if ((c.rarityKey === "legendary" || c.rarityKey === "champion") && c.pctToNext < 0.9) {
+                    baseScore -= 4;
+                    baseReasons.push("Main Deck Rarity Delay (-4)");
+                }
+            }
+
+            deckCombatEntries.push({
+                card: c,
+                baseScore,
+                baseReasons,
+                deckGap,
+                isEvoUnlocked,
+                isHeroUnlocked,
+                category: info.primary,
+                track: isReady ? "ready" : "focus",
+                nextLevel,
+                upgradeCost: GOLD_LADDER[nextLevel] || 0,
+                inMainDeck: true,
+                isTowerCard: false
+            });
+            return;
+        }
+
+        // === بطاقات الكولكشن خارج التشكيلة ===
         const gapFromNonMaxAvg = nonMaxAverage - c.actualLvl;
         if (gapFromNonMaxAvg > 0.001) {
             const gapPts = Math.round(gapFromNonMaxAvg * 10);
@@ -362,7 +497,6 @@ function runAIHolisticAnalysis(globalCards, deckCardIDs, playerTag, includeTower
             }
         }
 
-        // ب) Evo / Hero
         if (isEvoUnlocked && isHeroUnlocked) {
             baseScore += 25;
             baseReasons.push("Evo + Hero Unlocked (+25)");
@@ -374,7 +508,6 @@ function runAIHolisticAnalysis(globalCards, deckCardIDs, playerTag, includeTower
             baseReasons.push("Hero Unlocked (+15)");
         }
 
-        // ج) كسر التعادل الميكانيكي (بدون تكرار، وسقف +6)
         let utilityRaw = 0;
         activeTags.forEach(t => {
             if (TIER_1_TAGS.includes(t)) utilityRaw += 3;
@@ -390,7 +523,6 @@ function runAIHolisticAnalysis(globalCards, deckCardIDs, playerTag, includeTower
             );
         }
 
-        // د) حساسية المستوى الديناميكية (تتكيف مع تفاوت الحساب، تأخر البطاقة، والتطور/البطل)
         const hasWeakUnderleveled = activeTagSet.has("weak-when-underleveled");
         const hasLevelIndependent = activeTagSet.has("level-independent");
         const isBelowAccountAvg = (accountAverage - c.actualLvl) > 0.001;
@@ -406,34 +538,25 @@ function runAIHolisticAnalysis(globalCards, deckCardIDs, playerTag, includeTower
             const specialScale = (isEvoUnlocked && isHeroUnlocked)
                 ? 0.35
                 : (isEvoUnlocked || isHeroUnlocked) ? 0.65 : 1.0;
-            const deckScale = inMainDeck ? 0.5 : 1.0;
 
-            const liPenalty = Math.max(1, Math.round((rawContextPenalty - behindRelief) * specialScale * deckScale));
+            const liPenalty = Math.max(1, Math.round((rawContextPenalty - behindRelief) * specialScale));
             baseScore -= liPenalty;
             baseReasons.push(`Level Independent (-${liPenalty})`);
         }
 
-        // هـ) قواعد مسار Next Focus فقط
         if (!isReady) {
             const stockPts = Math.round(c.pctToNext * 8);
             if (stockPts > 0) {
                 baseScore += stockPts;
                 baseReasons.push(`Stock Progress (+${stockPts})`);
             }
-
             if ((c.rarityKey === "legendary" || c.rarityKey === "champion") && c.pctToNext < 0.9) {
-                const rarityPenalty = inMainDeck ? 4 : 10;
-                baseScore -= rarityPenalty;
-                baseReasons.push(
-                    inMainDeck
-                        ? `Main Deck Rarity Delay (-${rarityPenalty})`
-                        : `High Rarity Freeze (-${rarityPenalty})`
-                );
+                baseScore -= 10;
+                baseReasons.push("High Rarity Freeze (-10)");
             }
         }
 
-        const nextLevel = c.actualLvl + 1;
-        rawEntries.push({
+        colEntries.push({
             card: c,
             baseScore,
             baseReasons,
@@ -441,56 +564,100 @@ function runAIHolisticAnalysis(globalCards, deckCardIDs, playerTag, includeTower
             track: isReady ? "ready" : "focus",
             nextLevel,
             upgradeCost: GOLD_LADDER[nextLevel] || 0,
-            inMainDeck,
+            inMainDeck: false,
             isWeakestCat
         });
     });
 
-    // 4. المرحلة الثانية: تطبيق فصل الطبقات ديناميكياً (التشكيلة > الفئة المتأخرة > قيمة البطاقة)
-    const minBase = rawEntries.length > 0 ? Math.min(0, ...rawEntries.map(e => e.baseScore)) : 0;
-    const maxBase = rawEntries.length > 0 ? Math.max(0, ...rawEntries.map(e => e.baseScore)) : 0;
-    const baseSpan = Math.max(10, maxBase - minBase);
-    const tierStep = Math.ceil((baseSpan + 10) / 10) * 10;
+    // 4. المرحلة الثانية: فصل الطبقات ديناميكياً
+    // الكولكشن العادي < الفئة الأضعف (>= 0.5) < برج التشكيلة < بطاقات التشكيلة القتالية (لفل بلَفل)
+    const minCol = colEntries.length > 0 ? Math.min(0, ...colEntries.map(e => e.baseScore)) : 0;
+    const maxCol = colEntries.length > 0 ? Math.max(0, ...colEntries.map(e => e.baseScore)) : 0;
+    const colSpan = Math.max(10, maxCol - minCol);
+    const tierStep = Math.ceil((colSpan + 10) / 10) * 10;
     const weakCategoryBonus = isCategoryImbalanced ? tierStep : 0;
+    const colCeiling = maxCol + weakCategoryBonus;
+
+    const minTowerBase = deckTowerEntries.length > 0 ? Math.min(0, ...deckTowerEntries.map(e => e.baseScore)) : 0;
+    const maxTowerBase = deckTowerEntries.length > 0 ? Math.max(0, ...deckTowerEntries.map(e => e.baseScore)) : 0;
+    const towerBonus = deckTowerEntries.length > 0
+        ? Math.ceil((colCeiling + 10 - minTowerBase) / 10) * 10
+        : 0;
+    const towerCeiling = deckTowerEntries.length > 0 ? (towerBonus + maxTowerBase) : colCeiling;
+
+    const minDeckBase = deckCombatEntries.length > 0 ? Math.min(0, ...deckCombatEntries.map(e => e.baseScore)) : 0;
+    const maxDeckBase = deckCombatEntries.length > 0 ? Math.max(0, ...deckCombatEntries.map(e => e.baseScore)) : 0;
+    const deckBaseSpan = Math.max(10, maxDeckBase - minDeckBase);
+    const deckLevelStep = Math.ceil((deckBaseSpan + 10) / 10) * 10;
+    const deckBaseBonus = Math.ceil((towerCeiling + 10 - minDeckBase) / 10) * 10;
+
+    // 5. رصد تنبيه Evo/Hero الاختياري (إذا بطاقة بالتشكيلة مفعّل عليها Evo/Hero وأعلى لفلًا من أقل بطاقة غير ماكس بالتشكيلة)
+    const specialRank = item => (item.isEvoUnlocked && item.isHeroUnlocked) ? 2 : 1;
+    const getSpecialLabel = item => (item.isEvoUnlocked && item.isHeroUnlocked)
+        ? "Evo + Hero"
+        : item.isEvoUnlocked ? "Evo" : item.isHeroUnlocked ? "Hero" : "";
+
+    const deckSpecialAlerts = deckNonMaxCount > 0
+        ? deckCombatEntries
+            .filter(item => (item.isEvoUnlocked || item.isHeroUnlocked) && item.card.actualLvl > deckNonMaxMinLvl)
+            .sort((a, b) => a.card.actualLvl - b.card.actualLvl || specialRank(b) - specialRank(a) || a.card.cleanName.localeCompare(b.card.cleanName))
+            .map(item => ({
+                name: item.card.cleanName,
+                level: item.card.actualLvl,
+                lowestLevel: deckNonMaxMinLvl,
+                specialLabel: getSpecialLabel(item),
+                track: item.track
+            }))
+        : [];
 
     const readyCards = [];
     const focusCards = [];
 
-    rawEntries.forEach(item => {
-        let score = item.baseScore;
-        const tierReasons = [];
-
-        if (item.inMainDeck) {
-            const deckBonus = tierStep * 2;
-            score += deckBonus;
-            tierReasons.push(`Main Deck (+${deckBonus})`);
-            if (item.isWeakestCat) {
-                score += 5;
-                tierReasons.push(`Weak Category Tie-Breaker (+5)`);
-            }
-        } else if (item.isWeakestCat) {
-            score += tierStep;
-            tierReasons.push(`Weak Category: ${item.category} (+${tierStep})`);
-        }
-
-        const reasons = [...tierReasons, ...item.baseReasons];
-        if (reasons.length === 0) {
-            reasons.push("No active modifiers (+0)");
-        }
-
+    const pushEntry = (item, score, reasons, extra = {}) => {
         const entry = {
             card: item.card,
             score,
             category: item.category,
-            reasons,
+            reasons: reasons.length > 0 ? reasons : ["No active modifiers (+0)"],
             track: item.track,
             nextLevel: item.nextLevel,
             upgradeCost: item.upgradeCost,
-            inMainDeck: item.inMainDeck
+            inMainDeck: item.inMainDeck,
+            isSpecialBelowLowerLvl: Boolean(extra.isSpecialBelowLowerLvl),
+            specialLabel: extra.specialLabel || ""
         };
-
         if (item.track === "ready") readyCards.push(entry);
         else focusCards.push(entry);
+    };
+
+    deckCombatEntries.forEach(item => {
+        let score = item.baseScore + deckBaseBonus;
+        const tierReasons = [`Main Deck (+${deckBaseBonus})`];
+        if (item.deckGap > 0) {
+            const deckGapPts = item.deckGap * deckLevelStep;
+            score += deckGapPts;
+            tierReasons.push(`Deck Level Balance (+${deckGapPts})`);
+        }
+        const isSpecialBelowLowerLvl = deckNonMaxCount > 0 && (item.isEvoUnlocked || item.isHeroUnlocked) && item.card.actualLvl > deckNonMaxMinLvl;
+        pushEntry(item, score, [...tierReasons, ...item.baseReasons], {
+            isSpecialBelowLowerLvl,
+            specialLabel: isSpecialBelowLowerLvl ? getSpecialLabel(item) : ""
+        });
+    });
+
+    deckTowerEntries.forEach(item => {
+        const score = item.baseScore + towerBonus;
+        pushEntry(item, score, [`Main Deck Tower (+${towerBonus})`, ...item.baseReasons]);
+    });
+
+    colEntries.forEach(item => {
+        let score = item.baseScore;
+        const tierReasons = [];
+        if (item.isWeakestCat) {
+            score += tierStep;
+            tierReasons.push(`Weak Category: ${item.category} (+${tierStep})`);
+        }
+        pushEntry(item, score, [...tierReasons, ...item.baseReasons]);
     });
 
     readyCards.sort(sortScoredCards);
@@ -517,6 +684,8 @@ function runAIHolisticAnalysis(globalCards, deckCardIDs, playerTag, includeTower
         categoryAveragesRaw,
         categorySpread: categorySpread.toFixed(1),
         weakCategoryBonus,
+        deckLowestNonMaxLvl: deckNonMaxCount > 0 ? deckNonMaxMinLvl : null,
+        deckSpecialAlerts,
         accountAverage: accountAverage.toFixed(1),
         unclassified: [...unclassifiedCardsList],
         rescuedSupport: [...rescuedSupportCardsList],
@@ -591,6 +760,9 @@ function renderAiLabGrid() {
         const mainBadge = rec.inMainDeck
             ? `<span style="padding:1px 5px; border-radius:4px; font-size:8.5px; font-weight:700; background:rgba(168,85,247,0.18); color:#d8b4fe;">DECK</span>`
             : "";
+        const specialAlertBadge = rec.isSpecialBelowLowerLvl
+            ? `<span style="padding:1px 5px; border-radius:4px; font-size:8.5px; font-weight:700; background:rgba(217,70,239,0.18); border:1px solid rgba(217,70,239,0.45); color:#f5d0fe;">${escapeAttr(rec.specialLabel)} NOTE</span>`
+            : "";
 
         labHtml += `<div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column;">
             <div style="display:flex; justify-content:space-between; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; gap:8px;">
@@ -600,7 +772,7 @@ function renderAiLabGrid() {
                     <div style="min-width:0;">
                         <div style="color:white; font-weight:bold; font-size: 13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeAttr(card.cleanName)}</div>
                         <div style="color:var(--text-muted); font-size:10px;">Lvl ${card.actualLvl} | ${escapeAttr(rec.category)} | ${(rec.upgradeCost / 1000).toFixed(0)}k</div>
-                        <div style="display:flex; gap:4px; margin-top:4px; flex-wrap:wrap;">${trackBadge}${mainBadge}</div>
+                        <div style="display:flex; gap:4px; margin-top:4px; flex-wrap:wrap;">${trackBadge}${mainBadge}${specialAlertBadge}</div>
                     </div>
                 </div>
                 <div style="text-align: right; flex-shrink:0;">
@@ -723,6 +895,19 @@ function calculateHolisticAI() {
         <i class="fa-solid fa-magnifying-glass-chart"></i> ${strategyLine}
         ${badgesHtml}
     </div>`;
+
+    if (aiData.deckSpecialAlerts && aiData.deckSpecialAlerts.length > 0) {
+        const alertItems = aiData.deckSpecialAlerts.map(a => {
+            const trackLabel = a.track === "ready" ? "Ready" : "Focus";
+            return `<strong style="color:#f5d0fe;">${escapeAttr(a.name)}</strong> (Lvl ${a.level}, ${escapeAttr(a.specialLabel)} • ${trackLabel})`;
+        }).join(" • ");
+
+        html += `<div style="margin-bottom:14px; padding:10px 12px; border-radius:8px; background:rgba(168,85,247,0.1); border:1px solid rgba(168,85,247,0.35); color:#e4e4e7; font-size:12px; line-height:1.5;">
+            <i class="fa-solid fa-bolt" style="color:#d8b4fe; margin-right:4px;"></i>
+            <strong style="color:#d8b4fe;">Evo/Hero Priority Note:</strong>
+            Main Deck keeps strict level-by-level balance (lowest: Lvl ${aiData.deckLowestNonMaxLvl}). Unlocked special card(s) sitting higher if you prefer to prioritize them: ${alertItems}.
+        </div>`;
+    }
 
     // المسار 1: Upgrade Now (بطاقات جاهزة 100% فقط — عليها الشلال المالي)
     html += `<div style="margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
